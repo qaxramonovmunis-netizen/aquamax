@@ -81,15 +81,17 @@
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/85 px-4 py-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-[#0B63CE] flex items-center justify-center shadow-sm shrink-0">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-              <path d="M8.5 14.5a3.5 3.5 0 0 0 3.5 3.5"/>
+          <!-- Aquamax Brand Emblem -->
+          <div class="h-10 px-2 rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center shadow-2xs shrink-0">
+            <svg class="w-7 h-3.5" viewBox="0 0 80 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 13L54 3L51 11L64 11L6 13Z" fill="#DC2626"/>
+              <path d="M74 20L26 30L29 22L16 22L74 20Z" fill="#2563EB"/>
             </svg>
+            <span class="font-extrabold text-[7.5px] tracking-tight text-[#1E242B] leading-none mt-0.5">AQUAMAX</span>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-[17px] tracking-tight text-[#1E242B] leading-none">AQUAMAX</span>
+              <span class="font-extrabold text-[16px] tracking-tight text-[#1E242B] leading-none">AQUAMAX</span>
               <span class="font-mono-art px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[9.5px] font-bold">@aquamax_7_bot</span>
             </div>
             <span id="headerSubtitle" class="text-[11px] font-medium text-slate-500 block truncate mt-0.5">
@@ -443,21 +445,21 @@
           <div class="flex items-center justify-between text-xs border-b border-slate-200/80 pb-2 gap-2">
             <div class="min-w-0">
               <span class="text-slate-700 font-semibold block" id="calcPipeLineLabel">Труба PEX-a 16×2.0 (+10%):</span>
-              <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7061</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7052</span>
             </div>
             <span class="font-mono-art font-extrabold text-sm text-[#1E242B] shrink-0" id="calcResPipe">295 м</span>
           </div>
           <div class="flex items-center justify-between text-xs border-b border-slate-200/80 pb-2 gap-2">
             <div class="min-w-0">
               <span class="text-slate-700 font-semibold block" id="calcLoopsLineLabel">Коллектор с расходомерами:</span>
-              <span class="font-mono-art text-[10.5px] font-bold text-[#0B63CE]" id="calcManifoldArt">Артикул: 7062</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-[#0B63CE]" id="calcManifoldArt">Артикул: 7051</span>
             </div>
             <span class="font-mono-art font-extrabold text-sm text-[#0B63CE] shrink-0" id="calcResManifold">4 выхода</span>
           </div>
           <div class="flex items-center justify-between text-xs pt-0.5 gap-2">
             <div class="min-w-0">
               <span class="text-slate-700 font-semibold block" id="calcEuroLineLabel">Евроконусы 16×3/4":</span>
-              <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7063</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7054</span>
             </div>
             <span class="font-mono-art font-extrabold text-sm text-[#1E242B] shrink-0" id="calcResCones">8 шт.</span>
           </div>
@@ -727,126 +729,126 @@
 
     const PRODUCTS = [
       {
-        sku: "7016", cat: "press", tag: "hit", inStock: true, price: 24000, unit: "шт.",
+        sku: "7016", shape: "elbow90", cat: "press", tag: "hit", inStock: true, price: 24000, unit: "шт.",
         ru: "Отвод пресс 90° ВР", uz: "Press burchak 90° IR", en: "Press Elbow 90° Female",
         descRu: "Пресс-угольник 90° с внутренней резьбой", descUz: "Ichki rezbali 90° press burchak", descEn: "90° press elbow with female thread",
         diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""],
         threads: ["ВР (Female)", "С креплением"]
       },
       {
-        sku: "7015", cat: "press", tag: "hit", inStock: true, price: 19000, unit: "шт.",
+        sku: "7015", shape: "straight", cat: "press", tag: "hit", inStock: true, price: 19000, unit: "шт.",
         ru: "Адаптер пресс ВР", uz: "Press adapter IR", en: "Press Adapter Female",
         descRu: "Прямой пресс-адаптер с внутренней резьбой", descUz: "Ichki rezbali to‘g‘ri press adapter", descEn: "Straight press adapter with female thread",
         diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""],
         threads: ["Никель", "Латунь"]
       },
       {
-        sku: "7014", cat: "press", tag: "stock", inStock: true, price: 18500, unit: "шт.",
+        sku: "7014", shape: "straight", cat: "press", tag: "stock", inStock: true, price: 18500, unit: "шт.",
         ru: "Адаптер пресс НР", uz: "Press adapter TR", en: "Press Adapter Male",
         descRu: "Прямой пресс-адаптер с наружной резьбой", descUz: "Tashqi rezbali to‘g‘ri press adapter", descEn: "Straight press adapter with male thread",
         diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""],
         threads: ["Никель", "Латунь"]
       },
       {
-        sku: "7013", cat: "press", tag: "stock", inStock: true, price: 12000, unit: "шт.",
+        sku: "7013", shape: "cap", cat: "press", tag: "stock", inStock: true, price: 12000, unit: "шт.",
         ru: "Заглушка пресс", uz: "Press tiqin", en: "Press End Cap",
         descRu: "Герметичная заглушка под пресс-инструмент", descUz: "Presslash uchun germetik tiqin", descEn: "Sealed end cap for press tool",
         diams: ["16 мм", "20 мм", "26 мм", "32 мм"],
         threads: ["Пресс-обжим"]
       },
       {
-        sku: "7017", cat: "press", tag: "sale", inStock: true, price: 16000, unit: "шт.",
+        sku: "7017", shape: "straight", cat: "press", tag: "sale", inStock: true, price: 16000, unit: "шт.",
         ru: "Муфта пресс прямая", uz: "Press to‘g‘ri mufta", en: "Press Straight Coupling",
         descRu: "Соединительная муфта пресс-пресс", descUz: "Press-press birlashtiruvchi mufta", descEn: "Press-to-press straight coupling",
         diams: ["16 мм", "20 мм", "26 мм", "32 мм"],
         threads: ["Пресс-пресс"]
       },
       {
-        sku: "7018", cat: "press", tag: "hit", inStock: true, price: 27000, unit: "шт.",
+        sku: "7018", shape: "tee", cat: "press", tag: "hit", inStock: true, price: 27000, unit: "шт.",
         ru: "Тройник пресс равнопр.", uz: "Press teng troynik", en: "Press Equal Tee",
         descRu: "Равнопроходной тройник пресс", descUz: "Teng o‘tuvchan press troynik", descEn: "Equal press tee fitting",
         diams: ["16 мм", "20 мм", "26 мм", "32 мм"],
         threads: ["Пресс 3×"]
       },
       {
-        sku: "7031", cat: "ppr", tag: "hit", inStock: true, price: 9500, unit: "м",
+        sku: "7031", shape: "pipe", cat: "ppr", tag: "hit", inStock: true, price: 9500, unit: "м",
         ru: "Труба PP-R армир.", uz: "PP-R armir quvur", en: "PP-R Reinforced Pipe",
         descRu: "Полипропиленовая труба с армированием", descUz: "Armirlangan polipropilen quvur", descEn: "Reinforced polypropylene pipe",
         diams: ["20 мм", "25 мм", "32 мм", "40 мм"],
         threads: ["Стекловолокно", "PN20"]
       },
       {
-        sku: "7032", cat: "ppr", tag: "stock", inStock: true, price: 3000, unit: "шт.",
+        sku: "7032", shape: "elbow90", cat: "ppr", tag: "stock", inStock: true, price: 3000, unit: "шт.",
         ru: "Уголок PP-R 90°", uz: "PP-R burchak 90°", en: "PP-R Elbow 90°",
         descRu: "Уголок 90° для раструбной сварки", descUz: "Payvandlash uchun 90° burchak", descEn: "90° fusion welding elbow",
         diams: ["20 мм", "25 мм", "32 мм", "40 мм"],
         threads: ["Под пайку"]
       },
       {
-        sku: "7034", cat: "ppr", tag: "stock", inStock: true, price: 4200, unit: "шт.",
+        sku: "7034", shape: "tee", cat: "ppr", tag: "stock", inStock: true, price: 4200, unit: "шт.",
         ru: "Тройник PP-R", uz: "PP-R troynik", en: "PP-R Tee",
         descRu: "Тройник PP-R под сварку", descUz: "Payvandlash uchun PP-R troynik", descEn: "PP-R fusion welding tee",
         diams: ["20 мм", "25 мм", "32 мм", "25×20×25"],
         threads: ["Под пайку"]
       },
       {
-        sku: "7036", cat: "ppr", tag: "hit", inStock: true, price: 19500, unit: "шт.",
+        sku: "7036", shape: "straight", cat: "ppr", tag: "hit", inStock: true, price: 19500, unit: "шт.",
         ru: "Муфта комб. PP-R", uz: "PP-R rezbali mufta", en: "PP-R Threaded Socket",
         descRu: "Комбинированная муфта с латунной резьбой", descUz: "Latun rezbali kombinatsiyalangan mufta", descEn: "PP-R socket with brass thread",
         diams: ["20×1/2\"", "25×1/2\"", "25×3/4\"", "32×1\""],
         threads: ["ВР (Female)", "НР (Male)"]
       },
       {
-        sku: "7041", cat: "brass", tag: "hit", inStock: true, price: 42000, unit: "шт.",
+        sku: "7041", shape: "valve", cat: "brass", tag: "hit", inStock: true, price: 42000, unit: "шт.",
         ru: "Кран шаровой латунь", uz: "Latun sharli kran", en: "Brass Ball Valve",
         descRu: "Полнопроходной латунный шаровой кран", descUz: "To‘liq o‘tuvchan latun kran", descEn: "Full-bore brass ball valve",
         diams: ["1/2\"", "3/4\"", "1\"", "1 1/4\""],
         threads: ["ВР-ВР", "ВР-НР"]
       },
       {
-        sku: "7042", cat: "brass", tag: "stock", inStock: true, price: 36000, unit: "шт.",
+        sku: "7042", shape: "filter", cat: "brass", tag: "stock", inStock: true, price: 36000, unit: "шт.",
         ru: "Фильтр косой латунь", uz: "Latun qiya filtr", en: "Brass Y-Strainer",
         descRu: "Сетчатый фильтр механической очистки", descUz: "Mexanik tozalash to‘r filtri", descEn: "Brass mesh strainer filter",
         diams: ["1/2\"", "3/4\"", "1\""],
         threads: ["ВР-ВР"]
       },
       {
-        sku: "7043", cat: "brass", tag: "sale", inStock: true, price: 26000, unit: "шт.",
+        sku: "7043", shape: "straight", cat: "brass", tag: "sale", inStock: true, price: 26000, unit: "шт.",
         ru: "Американка латунь", uz: "Latun amerika", en: "Brass Union",
         descRu: "Разъёмное соединение с накидной гайкой", descUz: "Gaykali ajraluvchi ulanma", descEn: "Brass union fitting",
         diams: ["1/2\"", "3/4\"", "1\""],
         threads: ["ВР-НР", "ВР-ВР"]
       },
       {
-        sku: "7044", cat: "brass", tag: "stock", inStock: true, price: 11000, unit: "шт.",
+        sku: "7044", shape: "straight", cat: "brass", tag: "stock", inStock: true, price: 11000, unit: "шт.",
         ru: "Ниппель / футорка", uz: "Nippel / futorovka", en: "Brass Nipple / Bushing",
         descRu: "Резьбовой переходник из латуни", descUz: "Latundan rezbali o‘tish qismi", descEn: "Threaded brass adapter",
         diams: ["1/2\"", "3/4\"", "1\"", "3/4\"×1/2\""],
         threads: ["НР-НР", "НР-ВР"]
       },
       {
-        sku: "7046", cat: "sewer", tag: "stock", inStock: true, price: 22000, unit: "шт.",
+        sku: "7046", shape: "sewer", cat: "sewer", tag: "stock", inStock: true, price: 22000, unit: "шт.",
         ru: "Труба канализации", uz: "Kanalizatsiya quvuri", en: "Drainage Pipe",
         descRu: "Канализационная труба с раструбом", descUz: "Rastrubli kanalizatsiya quvuri", descEn: "Socketed drainage pipe",
         diams: ["50 мм", "110 мм", "160 мм"],
         threads: ["Внутр. (серая)", "Наруж. (рыжая)"]
       },
       {
-        sku: "7047", cat: "sewer", tag: "sale", inStock: true, price: 7500, unit: "шт.",
+        sku: "7047", shape: "elbow90", cat: "sewer", tag: "sale", inStock: true, price: 7500, unit: "шт.",
         ru: "Отвод / тройник кан.", uz: "Kan. burchak / troynik", en: "Drainage Bend / Tee",
         descRu: "Фасонные части для канализации", descUz: "Kanalizatsiya fason qismlari", descEn: "Drainage fittings",
         diams: ["50 мм", "110 мм", "110×50 мм"],
         threads: ["45°", "90°", "Муфта"]
       },
       {
-        sku: "7051", cat: "floor", tag: "hit", inStock: true, price: 780000, unit: "компл.",
+        sku: "7051", shape: "manifold", cat: "floor", tag: "hit", inStock: true, price: 780000, unit: "компл.",
         ru: "Коллектор тёплого пола", uz: "Issiq pol kollektori", en: "Floor Heating Manifold",
         descRu: "Коллекторный блок с расходомерами", descUz: "Rasxodomerli kollektor bloki", descEn: "Manifold with flowmeters",
         diams: ["3 выхода", "4 выхода", "6 выходов", "8 выходов"],
         threads: ["1\" × 3/4\""]
       },
       {
-        sku: "7052", cat: "floor", tag: "hit", inStock: true, price: 10500, unit: "м",
+        sku: "7052", shape: "coil", cat: "floor", tag: "hit", inStock: true, price: 10500, unit: "м",
         ru: "Труба тёплого пола", uz: "Issiq pol quvuri", en: "Underfloor Pipe",
         descRu: "Труба для тёплого пола с барьером EVOH", descUz: "EVOH himoyali issiq pol quvuri", descEn: "EVOH barrier underfloor pipe",
         diams: ["16×2.0 мм", "20×2.0 мм"],
@@ -885,16 +887,88 @@
       return item.descRu;
     }
 
-    function renderStudioArtwork(sku, sizeClass = "w-20 h-16") {
-      return `
-        <svg class="${sizeClass} drop-shadow-[0_8px_10px_rgba(0,0,0,0.55)]" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="55" cy="76" rx="34" ry="5" fill="rgba(0,0,0,0.38)"/>
+    function renderStudioArtwork(item, sizeClass = "w-24 h-20") {
+      const shape = item.shape || "elbow90";
+      const metal = shape === "sewer" ? "#9CA3AF" : shape === "coil" ? "#EF4444" : "#E5E7EB";
+      const accent = shape === "sewer" ? "#F97316" : shape === "coil" ? "#3B82F6" : "#F59E0B";
+
+      let bodySvg = "";
+      if (shape === "straight") {
+        bodySvg = `
+          <rect x="20" y="34" width="70" height="14" rx="4" fill="${metal}"/>
+          <rect x="18" y="31" width="14" height="20" rx="2.5" fill="${accent}"/>
+          <rect x="78" y="31" width="14" height="20" rx="2.5" fill="${accent}"/>
+        `;
+      } else if (shape === "cap") {
+        bodySvg = `
+          <rect x="34" y="24" width="42" height="34" rx="6" fill="${metal}"/>
+          <rect x="30" y="52" width="50" height="10" rx="3" fill="${accent}"/>
+          <line x1="42" y1="24" x2="42" y2="52" stroke="#9CA3AF" stroke-width="2"/>
+          <line x1="68" y1="24" x2="68" y2="52" stroke="#9CA3AF" stroke-width="2"/>
+        `;
+      } else if (shape === "tee") {
+        bodySvg = `
+          <rect x="20" y="22" width="70" height="14" rx="4" fill="${metal}"/>
+          <rect x="48" y="32" width="14" height="32" rx="4" fill="${metal}"/>
+          <rect x="18" y="20" width="12" height="18" rx="2" fill="${accent}"/>
+          <rect x="80" y="20" width="12" height="18" rx="2" fill="${accent}"/>
+          <rect x="46" y="54" width="18" height="11" rx="2" fill="${accent}"/>
+        `;
+      } else if (shape === "valve") {
+        bodySvg = `
+          <rect x="24" y="36" width="62" height="14" rx="3" fill="#D97706"/>
+          <rect x="20" y="33" width="12" height="20" rx="2" fill="#F59E0B"/>
+          <rect x="78" y="33" width="12" height="20" rx="2" fill="#F59E0B"/>
+          <path d="M36 22H74L68 29H42L36 22Z" fill="#DC2626"/>
+        `;
+      } else if (shape === "filter") {
+        bodySvg = `
+          <rect x="20" y="26" width="70" height="13" rx="3" fill="#D97706"/>
+          <path d="M56 39L72 62L62 67L46 44L56 39Z" fill="#F59E0B"/>
+          <circle cx="67" cy="65" r="5" fill="#B45309"/>
+        `;
+      } else if (shape === "pipe") {
+        bodySvg = `
+          <rect x="16" y="26" width="78" height="14" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+          <rect x="16" y="45" width="78" height="14" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="22" y1="33" x2="88" y2="33" stroke="#0B63CE" stroke-width="2.5"/>
+          <line x1="22" y1="52" x2="88" y2="52" stroke="#DC2626" stroke-width="2.5"/>
+        `;
+      } else if (shape === "manifold") {
+        bodySvg = `
+          <rect x="16" y="24" width="78" height="11" rx="3" fill="#CBD5E1"/>
+          <rect x="16" y="45" width="78" height="11" rx="3" fill="#CBD5E1"/>
+          <rect x="28" y="35" width="8" height="10" rx="1.5" fill="#38BDF8"/>
+          <rect x="46" y="35" width="8" height="10" rx="1.5" fill="#38BDF8"/>
+          <rect x="64" y="35" width="8" height="10" rx="1.5" fill="#38BDF8"/>
+          <rect x="80" y="35" width="8" height="10" rx="1.5" fill="#F59E0B"/>
+        `;
+      } else if (shape === "coil") {
+        bodySvg = `
+          <ellipse cx="55" cy="43" rx="28" ry="18" stroke="#EF4444" stroke-width="7" fill="none"/>
+          <ellipse cx="55" cy="40" rx="22" ry="13" stroke="#FCA5A5" stroke-width="3" fill="none"/>
+        `;
+      } else if (shape === "sewer") {
+        bodySvg = `
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#9CA3AF" stroke-width="14" stroke-linecap="round"/>
+          <rect x="23" y="52" width="18" height="12" rx="3" fill="#6B7280"/>
+          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#F97316"/>
+        `;
+      } else {
+        bodySvg = `
           <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#D1D5DB" stroke-width="13" stroke-linecap="round"/>
           <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
           <rect x="24" y="54" width="16" height="12" rx="2.5" fill="#F59E0B"/>
           <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#F59E0B"/>
-          <circle cx="55" cy="40" r="13" fill="#0B63CE" stroke="#FFFFFF" stroke-width="1.5"/>
-          <text x="55" y="44" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800">${sku}</text>
+        `;
+      }
+
+      return `
+        <svg class="${sizeClass} drop-shadow-[0_8px_10px_rgba(0,0,0,0.55)]" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="55" cy="76" rx="34" ry="5" fill="rgba(0,0,0,0.38)"/>
+          ${bodySvg}
+          <rect x="37" y="33" width="36" height="15" rx="6" fill="#0B63CE" stroke="#FFFFFF" stroke-width="1.2"/>
+          <text x="55" y="44" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800">${item.sku}</text>
         </svg>
       `;
     }
@@ -1091,7 +1165,7 @@
           <article class="bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-card flex flex-col justify-between">
             <div>
               <div onclick="openProductModal('${item.sku}')" class="relative h-28 rounded-xl hardware-studio-box flex items-center justify-center cursor-pointer overflow-hidden">
-                ${renderStudioArtwork(item.sku, "w-24 h-20")}
+                ${renderStudioArtwork(item, "w-24 h-20")}
                 <button
                   type="button"
                   onclick="toggleFavoriteItem('${item.sku}', event)"
@@ -1151,7 +1225,7 @@
       document.getElementById("modalSubtotalHint").textContent = t.subtotalHint;
       document.getElementById("bulkHintLabel").textContent = t.bulkHint;
       document.getElementById("addToCartBtnText").textContent = t.addToCartBtn;
-      document.getElementById("modalSvgBox").innerHTML = renderStudioArtwork(item.sku, "w-20 h-16");
+      document.getElementById("modalSvgBox").innerHTML = renderStudioArtwork(item, "w-20 h-16");
       document.getElementById("modalQtyInput").value = 1;
 
       refreshModalSelectors();
