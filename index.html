@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aquamax — Каталог сантехники</title>
   <!-- Подключение Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -38,7 +38,8 @@
   </script>
 
   <style>
-    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    * { -webkit-tap-highlight-color: rgba(10, 88, 202, 0.14); box-sizing: border-box; }
+    button, [role="button"], input, select { touch-action: manipulation; }
     body {
       background-color: #E2E8F0;
       color: #17202A;
@@ -83,7 +84,7 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="toggleFavFilter()" id="favBtn" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 relative" aria-label="Favorites">
+          <button type="button" onclick="toggleFavFilter()" id="favBtn" class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 relative" aria-label="Favorites">
             <svg id="favIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
@@ -164,7 +165,7 @@
     <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
         <span id="mCat" class="text-[10px] font-extrabold uppercase text-[#0A58CA] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full"></span>
-        <button type="button" onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm">✕</button>
+        <button type="button" onclick="closeItemModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
       <div class="p-4 overflow-y-auto space-y-4">
@@ -190,9 +191,9 @@
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85 flex items-center justify-between">
           <span id="mQtyLabel" class="text-xs font-extrabold text-[#17202A]"></span>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="stepQty(-1)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 font-black text-lg">−</button>
-            <input id="mQtyInput" type="number" min="1" value="1" oninput="setQty(this.value)" class="w-14 h-9 bg-white border border-slate-200 rounded-xl text-center font-mono-art font-extrabold text-sm" />
-            <button type="button" onclick="stepQty(1)" class="w-9 h-9 rounded-xl bg-[#0A58CA] text-white font-black text-lg">+</button>
+            <button type="button" onclick="stepQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 font-black text-lg">−</button>
+            <input id="mQtyInput" type="number" min="1" value="1" oninput="setQty(this.value)" class="w-14 h-10 bg-white border border-slate-200 rounded-xl text-center font-mono-art font-extrabold text-sm" />
+            <button type="button" onclick="stepQty(1)" class="w-10 h-10 rounded-xl bg-[#0A58CA] text-white font-black text-lg">+</button>
           </div>
         </div>
       </div>
@@ -212,7 +213,7 @@
     <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
         <h3 id="calcTitle" class="text-[15px] font-extrabold text-[#17202A]"></h3>
-        <button type="button" onclick="closeCalc()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm">✕</button>
+        <button type="button" onclick="closeCalc()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
       <div class="p-4 overflow-y-auto space-y-4">
@@ -260,15 +261,15 @@
     </div>
   </div>
 
-  <!-- КОРЗИНА И ОТПРАВКА ЗАКАЗА В БОТ -->
+  <!-- КОРЗИНА И ОТПРАВКА ЗАКАЗА -->
   <div id="cartModal" class="fixed inset-0 z-50 hidden items-end justify-center">
     <div onclick="closeCart()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
     <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
         <h3 id="cartTitle" class="text-[15px] font-extrabold text-[#17202A]"></h3>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="clearCart()" id="clearCartBtn" class="text-xs font-bold text-slate-400 hover:text-rose-600"></button>
-          <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm">✕</button>
+          <button type="button" onclick="clearCart()" id="clearCartBtn" class="text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1"></button>
+          <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
         </div>
       </div>
 
@@ -285,10 +286,15 @@
           <input id="inpNote" type="text" class="w-full bg-white text-xs rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]" />
         </div>
 
+        <!-- БЛОК «ВАШ ЗАКАЗ ГОТОВ» ДЛЯ БЫСТРОГО ПРОСМОТРА И КОПИРОВАНИЯ -->
         <div id="orderDoneBox" class="hidden bg-emerald-50 p-4 rounded-2xl border border-emerald-200 space-y-2.5">
-          <div id="orderDoneTitle" class="text-sm font-extrabold text-[#17202A]"></div>
-          <pre id="orderSummaryPre" class="bg-white p-3 rounded-xl font-mono-art text-[11px] whitespace-pre-wrap border border-slate-200"></pre>
-          <button type="button" onclick="copyOrder()" id="copyOrderBtn" class="w-full py-2.5 rounded-xl bg-[#17202A] text-white text-xs font-bold"></button>
+          <div id="orderDoneTitle" class="text-sm font-extrabold text-emerald-900"></div>
+          <p id="orderDoneSub" class="text-[11px] text-emerald-800 font-medium"></p>
+          <pre id="orderSummaryPre" class="bg-white p-3 rounded-xl font-mono-art text-[11px] whitespace-pre-wrap border border-emerald-200/80 text-[#17202A]"></pre>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyOrder()" id="copyOrderBtn" class="py-2.5 px-3 rounded-xl bg-[#17202A] text-white text-xs font-bold"></button>
+            <button type="button" onclick="closeCart()" id="closeDoneBtn" class="py-2.5 px-3 rounded-xl bg-[#0A58CA] text-white text-xs font-bold"></button>
+          </div>
         </div>
       </div>
 
@@ -311,8 +317,10 @@
     // Инициализация Telegram Mini App
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
-      tg.ready();
-      tg.expand();
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
     }
 
     // Тексты интерфейса (RU / UZ / EN)
@@ -346,8 +354,10 @@
         calcTitle: "Калькулятор тёплого пола",
         calcArea: "Площадь обогрева (м²)",
         calcAdd: "Добавить комплект",
-        doneTitle: "Заявка готова!",
-        copyBtn: "📋 Скопировать текст заявки",
+        doneTitle: "✅ Ваш заказ готов!",
+        doneSub: "Скопируйте текст заявки или проверьте состав для сборки:",
+        copyBtn: "📋 Скопировать",
+        closeDone: "Готово",
         copied: "Скопировано",
         added: "Добавлено в корзину",
         needPhone: "Введите номер телефона"
@@ -381,8 +391,10 @@
         calcTitle: "Issiq pol kalkulyatori",
         calcArea: "Isitish maydoni (m²)",
         calcAdd: "Komplektni qo‘shish",
-        doneTitle: "Buyurtma tayyor!",
-        copyBtn: "📋 Matnni nusxalash",
+        doneTitle: "✅ Buyurtmangiz tayyor!",
+        doneSub: "Buyurtma matnini nusxalang yoki tayyorlash uchun tekshiring:",
+        copyBtn: "📋 Nusxalash",
+        closeDone: "Yopish",
         copied: "Nusxalandi",
         added: "Savatga qo‘shildi",
         needPhone: "Telefon raqamini kiriting"
@@ -416,8 +428,10 @@
         calcTitle: "Underfloor Heating Calc",
         calcArea: "Heated area (m²)",
         calcAdd: "Add Kit",
-        doneTitle: "Order Ready!",
-        copyBtn: "📋 Copy Order Text",
+        doneTitle: "✅ Your order is ready!",
+        doneSub: "Copy the order summary or review items to prepare:",
+        copyBtn: "📋 Copy",
+        closeDone: "Done",
         copied: "Copied",
         added: "Added to cart",
         needPhone: "Enter phone number"
@@ -492,7 +506,6 @@
     }
 
     function renderImg(item, boxClass) {
-      // Если фото по пути item.img загружено — покажется оно, иначе плашка с артикулом
       return `
         <img src="${item.img}" alt="${item[st.lang] || item.ru}" class="w-full h-full object-contain p-1.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
         <div class="hidden w-full h-full items-center justify-center flex-col ${boxClass || ''}">
@@ -528,7 +541,9 @@
       document.getElementById("sumLabel").textContent = t.sumLbl;
       document.getElementById("sendOrderBtn").textContent = t.sendBtn;
       document.getElementById("orderDoneTitle").textContent = t.doneTitle;
+      document.getElementById("orderDoneSub").textContent = t.doneSub;
       document.getElementById("copyOrderBtn").textContent = t.copyBtn;
+      document.getElementById("closeDoneBtn").textContent = t.closeDone;
       renderQuick();
       renderCats();
       renderGrid();
@@ -566,7 +581,7 @@
     }
 
     function toggleItemFav(sku, e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       const i = st.favs.indexOf(sku);
       if (i >= 0) st.favs.splice(i, 1);
       else st.favs.push(sku);
@@ -631,7 +646,7 @@
             <div>
               <div onclick="openItemModal('${item.sku}')" class="relative h-28 rounded-xl photo-stage flex items-center justify-center cursor-pointer overflow-hidden border border-slate-200/60">
                 ${renderImg(item)}
-                <button type="button" onclick="toggleItemFav('${item.sku}', event)" class="absolute top-2 right-2 w-7 h-7 rounded-full ${fav ? "bg-rose-600 text-white" : "bg-white/90 text-slate-400 border border-slate-200/80"} flex items-center justify-center text-xs">♥</button>
+                <button type="button" onclick="toggleItemFav('${item.sku}', event)" class="absolute top-2 right-2 w-8 h-8 rounded-full ${fav ? "bg-rose-600 text-white" : "bg-white/95 text-slate-400 border border-slate-200/80"} flex items-center justify-center text-xs">♥</button>
               </div>
               <div class="mt-2 flex items-center justify-between gap-1">
                 <span class="font-mono-art text-[11px] font-extrabold text-[#0A58CA] bg-blue-50 border border-blue-200/75 px-2 py-0.5 rounded-md">Арт. ${item.sku}</span>
@@ -640,7 +655,7 @@
               <h3 onclick="openItemModal('${item.sku}')" class="mt-1.5 text-[12.5px] font-extrabold text-[#17202A] leading-snug line-clamp-2 cursor-pointer">${item[st.lang] || item.ru}</h3>
               <p class="text-[10px] font-mono-art text-slate-400 truncate mt-0.5">${item.diams.slice(0, 3).join(" · ")}</p>
             </div>
-            <button type="button" onclick="openItemModal('${item.sku}')" class="mt-2.5 w-full py-2 rounded-xl bg-[#17202A] hover:bg-[#0A58CA] text-white text-[11.5px] font-bold transition-colors">${t.pick}</button>
+            <button type="button" onclick="openItemModal('${item.sku}')" class="mt-2.5 w-full py-2.5 rounded-xl bg-[#17202A] hover:bg-[#0A58CA] text-white text-[11.5px] font-bold transition-colors">${t.pick}</button>
           </article>
         `;
       }).join("");
@@ -816,7 +831,7 @@
             <div class="text-[11px] text-[#5F6C7B]">${x.variant}</div>
             <div class="font-mono-art text-xs font-bold mt-0.5">${x.qty} ${x.unit} = ${(x.qty * x.price).toLocaleString("ru-RU")} сум</div>
           </div>
-          <button type="button" onclick="st.cart.splice(${idx},1);renderCartList();renderCartBar();" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold">✕</button>
+          <button type="button" onclick="st.cart.splice(${idx},1);renderCartList();renderCartBar();" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold">✕</button>
         </div>
       `).join("");
     }
@@ -844,7 +859,7 @@
       const note = document.getElementById("inpNote").value.trim();
       const total = cartTotal();
       const summary = [
-        "AQUAMAX — ЗАЯВКА",
+        "ВАШ ЗАКАЗ ГОТОВ — AQUAMAX",
         name ? `Имя: ${name}` : null,
         `Тел: ${phone}`,
         `Тип: ${st.mode === "delivery" ? "Доставка" : "Самовывоз"}`,
@@ -853,31 +868,37 @@
         `Итого: ${total.toLocaleString("ru-RU")} сум`
       ].filter(Boolean).join("\n");
 
-      // Отправка данных заказа в Python-бот через Telegram WebApp API
-      if (tg && typeof tg.sendData === "function") {
-        tg.sendData(JSON.stringify({
-          brand: "Aquamax",
-          customer_name: name,
-          phone,
-          delivery: st.mode,
-          comment: note,
-          total_sum: total,
-          items: st.cart
-        }));
-        return;
-      }
-
+      // Показываем готовый текст заказа сразу на экране, чтобы можно было сразу готовить или скопировать
       document.getElementById("orderForm").classList.add("hidden");
       document.getElementById("cartFooter").classList.add("hidden");
       document.getElementById("orderSummaryPre").textContent = summary;
       document.getElementById("orderDoneBox").classList.remove("hidden");
+
+      // Пытаемся передать данные в Telegram WebApp (если бот настроен на приём web_app_data)
+      if (tg && typeof tg.sendData === "function") {
+        try {
+          tg.sendData(JSON.stringify({
+            brand: "Aquamax",
+            status: "ready",
+            customer_name: name,
+            phone,
+            delivery: st.mode,
+            comment: note,
+            total_sum: total,
+            items: st.cart
+          }));
+        } catch (_) {}
+      }
+
       st.cart = [];
       renderCartBar();
     }
 
     function copyOrder() {
       const txt = document.getElementById("orderSummaryPre").textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
       toast(TXT[st.lang].copied);
     }
 
