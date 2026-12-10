@@ -2,11 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aquamax — Каталог сантехники</title>
-  <!-- Подключение Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Подключение Tailwind CSS для быстрой и адаптивной сетки -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,15 +36,25 @@
   </script>
 
   <style>
-    * { -webkit-tap-highlight-color: rgba(10, 88, 202, 0.14); box-sizing: border-box; }
-    button, [role="button"], input, select { touch-action: manipulation; }
-    body {
+    * {
+      -webkit-tap-highlight-color: rgba(10, 88, 202, 0.14);
+      box-sizing: border-box;
+    }
+    button, [role="button"], input, select {
+      touch-action: manipulation;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
       background-color: #E2E8F0;
       color: #17202A;
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      margin: 0;
-      padding: 0;
       overflow-x: hidden;
+    }
+    /* Блокируем прокрутку заднего фона, когда открыто любое модальное окно */
+    body.modal-open {
+      overflow: hidden !important;
+      touch-action: none;
     }
     .font-mono-art {
       font-family: 'JetBrains Mono', monospace;
@@ -57,13 +65,18 @@
     .photo-stage {
       background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #EEF2F7 68%, #E2E8F0 100%);
     }
+    .sheet-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
   </style>
 </head>
 <body class="min-h-screen flex justify-center bg-[#E2E8F0]">
 
-  <div class="w-full max-w-[480px] min-h-screen bg-[#F2F5F9] relative flex flex-col shadow-2xl border-x border-slate-200/90 pb-28">
+  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-[#F2F5F9] relative flex flex-col shadow-2xl border-x border-slate-200/90 pb-28">
 
-    <!-- ШАПКА ПРИЛОЖЕНИЯ: логотип AQUAMAX, избранное и язык RU/UZ/EN -->
+    <!-- ШАПКА -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/85 px-4 py-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -100,7 +113,7 @@
       </div>
     </header>
 
-    <!-- БАННЕР И КНОПКА КАЛЬКУЛЯТОРА ТЁПЛОГО ПОЛА -->
+    <!-- БАННЕР И КАЛЬКУЛЯТОР -->
     <section class="px-4 pt-3.5 pb-1">
       <div class="bg-gradient-to-br from-white via-white to-blue-50/45 rounded-2xl p-4 border border-slate-200/85 shadow-card flex items-center justify-between gap-3">
         <div class="flex-1 min-w-0">
@@ -119,7 +132,7 @@
       </div>
     </section>
 
-    <!-- ПОИСК ПО АРТИКУЛУ, ФИЛЬТРЫ И КАТЕГОРИИ -->
+    <!-- ПОИСК И КАТЕГОРИИ -->
     <section class="sticky top-[64px] z-20 bg-[#F2F5F9]/95 backdrop-blur-md pt-2.5 pb-2 border-b border-slate-200/80">
       <div class="px-4">
         <div class="relative flex items-center">
@@ -144,8 +157,8 @@
       </div>
     </main>
 
-    <!-- ПЛАВАЮЩАЯ КОРЗИНА СНИЗУ -->
-    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#F2F5F9] via-[#F2F5F9]/95 to-transparent pointer-events-none">
+    <!-- НИЖНЯЯ КНОПКА КОРЗИНЫ -->
+    <div id="bottomCartBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#F2F5F9] via-[#F2F5F9]/95 to-transparent pointer-events-none">
       <button type="button" onclick="openCart()" class="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-[#0A58CA] to-[#084298] hover:brightness-105 active:scale-[0.99] transition-all px-4 py-3.5 flex items-center justify-between shadow-float text-white">
         <div class="flex items-center gap-3">
           <div id="cartCount" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center font-mono-art font-extrabold text-sm">0</div>
@@ -159,16 +172,16 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ВЫБОРА РАЗМЕРА, РЕЗЬБЫ И КОЛИЧЕСТВА -->
-  <div id="itemModal" class="fixed inset-0 z-50 hidden items-end justify-center">
-    <div onclick="closeItemModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
+  <!-- МОДАЛКА ТОВАРА -->
+  <div id="itemModal" class="fixed inset-0 z-50 hidden items-end justify-center overscroll-none">
+    <div onclick="closeItemModal()" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 shrink-0">
         <span id="mCat" class="text-[10px] font-extrabold uppercase text-[#0A58CA] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full"></span>
         <button type="button" onclick="closeItemModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
-      <div class="p-4 overflow-y-auto space-y-4">
+      <div class="p-4 sheet-scroll space-y-4 flex-1">
         <div class="flex gap-3.5 items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/85">
           <div id="mPhotoBox" class="w-24 h-24 rounded-2xl photo-stage flex items-center justify-center shrink-0 overflow-hidden"></div>
           <div class="min-w-0 flex-1">
@@ -198,7 +211,7 @@
         </div>
       </div>
 
-      <div class="p-4 bg-white border-t border-slate-200/85">
+      <div class="p-4 bg-white border-t border-slate-200/85 shrink-0">
         <button type="button" onclick="addModalToCart()" class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] text-white font-extrabold text-sm flex items-center justify-between shadow-float">
           <span id="mAddBtn"></span>
           <span id="mTotalPrice" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs"></span>
@@ -208,15 +221,15 @@
   </div>
 
   <!-- КАЛЬКУЛЯТОР ТЁПЛОГО ПОЛА -->
-  <div id="calcModal" class="fixed inset-0 z-50 hidden items-end justify-center">
-    <div onclick="closeCalc()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
+  <div id="calcModal" class="fixed inset-0 z-50 hidden items-end justify-center overscroll-none">
+    <div onclick="closeCalc()" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 shrink-0">
         <h3 id="calcTitle" class="text-[15px] font-extrabold text-[#17202A]"></h3>
         <button type="button" onclick="closeCalc()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
-      <div class="p-4 overflow-y-auto space-y-4">
+      <div class="p-4 sheet-scroll space-y-4 flex-1">
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85">
           <div class="flex items-center justify-between mb-2">
             <span id="calcAreaLabel" class="text-xs font-bold text-slate-700"></span>
@@ -252,7 +265,7 @@
         </div>
       </div>
 
-      <div class="p-4 bg-white border-t border-slate-200/85">
+      <div class="p-4 bg-white border-t border-slate-200/85 shrink-0">
         <button type="button" onclick="addCalcKit()" class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] text-white font-extrabold text-sm flex items-center justify-between shadow-float">
           <span id="cAddBtn"></span>
           <span id="cTotal" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs"></span>
@@ -261,11 +274,11 @@
     </div>
   </div>
 
-  <!-- КОРЗИНА И ОТПРАВКА ЗАКАЗА -->
-  <div id="cartModal" class="fixed inset-0 z-50 hidden items-end justify-center">
-    <div onclick="closeCart()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
+  <!-- КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-end justify-center overscroll-none">
+    <div onclick="closeCart()" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 shrink-0">
         <h3 id="cartTitle" class="text-[15px] font-extrabold text-[#17202A]"></h3>
         <div class="flex items-center gap-2">
           <button type="button" onclick="clearCart()" id="clearCartBtn" class="text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1"></button>
@@ -273,7 +286,7 @@
         </div>
       </div>
 
-      <div class="p-4 overflow-y-auto space-y-3 flex-1">
+      <div class="p-4 sheet-scroll space-y-3 flex-1">
         <div id="cartList" class="space-y-2.5"></div>
 
         <div id="orderForm" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85 space-y-2.5">
@@ -281,12 +294,11 @@
             <button type="button" onclick="setMode('delivery')" id="mDel" class="py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A]"></button>
             <button type="button" onclick="setMode('pickup')" id="mPick" class="py-2 rounded-lg text-xs font-bold text-slate-600"></button>
           </div>
-          <input id="inpName" type="text" class="w-full bg-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]" />
-          <input id="inpPhone" type="tel" class="w-full bg-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]" />
+          <input id="inpName" type="text" autocomplete="name" class="w-full bg-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]" />
+          <input id="inpPhone" type="tel" autocomplete="tel" class="w-full bg-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]" />
           <input id="inpNote" type="text" class="w-full bg-white text-xs rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]" />
         </div>
 
-        <!-- БЛОК «ВАШ ЗАКАЗ ГОТОВ» ДЛЯ БЫСТРОГО ПРОСМОТРА И КОПИРОВАНИЯ -->
         <div id="orderDoneBox" class="hidden bg-emerald-50 p-4 rounded-2xl border border-emerald-200 space-y-2.5">
           <div id="orderDoneTitle" class="text-sm font-extrabold text-emerald-900"></div>
           <p id="orderDoneSub" class="text-[11px] text-emerald-800 font-medium"></p>
@@ -298,7 +310,7 @@
         </div>
       </div>
 
-      <div id="cartFooter" class="p-4 bg-white border-t border-slate-200/85 space-y-2.5">
+      <div id="cartFooter" class="p-4 bg-white border-t border-slate-200/85 space-y-2.5 shrink-0">
         <div class="flex items-center justify-between text-xs">
           <span id="sumLabel" class="text-[#5F6C7B] font-semibold"></span>
           <span id="cartTotalSum" class="font-mono-art text-base font-extrabold text-[#B45309]">0 сум</span>
@@ -308,13 +320,12 @@
     </div>
   </div>
 
-  <!-- КОРОТКОЕ УВЕДОМЛЕНИЕ -->
+  <!-- УВЕДОМЛЕНИЕ -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="toastText" class="bg-[#17202A] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg"></div>
   </div>
 
   <script>
-    // Инициализация Telegram Mini App
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       try {
@@ -323,7 +334,6 @@
       } catch (_) {}
     }
 
-    // Тексты интерфейса (RU / UZ / EN)
     const TXT = {
       ru: {
         sub: "Инженерная сантехника • Артикулы",
@@ -454,8 +464,7 @@
       { id: "floor", ru: "Тёплый пол", uz: "Issiq pol", en: "Floor" }
     ];
 
-    // ВАЖНО: в поле `img` укажи путь к своим картинкам в репозитории, например "./img/7016.jpg".
-    // Если файл картинки ещё не загружен, автоматически покажется аккуратная заглушка с артикулом.
+    // Загрузи свои фото в папку ./img/ с именами вида 7016.jpg, 7015.jpg и т.д.
     const ITEMS = [
       { sku: "7016", img: "./img/7016.jpg", cat: "press", tag: "hit", inStock: true, price: 24000, unit: "шт.", ru: "Отвод пресс 90° ВР", uz: "Press burchak 90° IR", en: "Press Elbow 90° Female", diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""], threads: ["ВР", "С креплением"] },
       { sku: "7015", img: "./img/7015.jpg", cat: "press", tag: "hit", inStock: true, price: 19000, unit: "шт.", ru: "Адаптер пресс ВР", uz: "Press adapter IR", en: "Press Adapter Female", diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""], threads: ["Никель", "Латунь"] },
@@ -486,12 +495,22 @@
       favs: JSON.parse(localStorage.getItem("aqx_favs") || "[]"),
       cart: [],
       curItem: null,
-      diam: "",
-      thread: "",
+      diamIndex: 0,
+      threadIndex: 0,
       qty: 1,
       pitch: 15,
       mode: "delivery"
     };
+
+    function syncBodyLock() {
+      const anyOpen = ["itemModal", "calcModal", "cartModal"].some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
+      document.body.classList.toggle("modal-open", anyOpen);
+      const bar = document.getElementById("bottomCartBar");
+      if (bar) bar.classList.toggle("hidden", anyOpen);
+    }
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -505,10 +524,10 @@
       }, 1500);
     }
 
-    function renderImg(item, boxClass) {
+    function renderImg(item) {
       return `
         <img src="${item.img}" alt="${item[st.lang] || item.ru}" class="w-full h-full object-contain p-1.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="hidden w-full h-full items-center justify-center flex-col ${boxClass || ''}">
+        <div class="hidden w-full h-full items-center justify-center flex-col">
           <span class="font-mono-art text-xs font-extrabold text-[#0A58CA] bg-white/90 border border-slate-200 px-2.5 py-1 rounded-lg">Арт. ${item.sku}</span>
         </div>
       `;
@@ -666,8 +685,8 @@
       if (!item) return;
       const t = TXT[st.lang];
       st.curItem = item;
-      st.diam = item.diams[0];
-      st.thread = item.threads[0];
+      st.diamIndex = 0;
+      st.threadIndex = 0;
       st.qty = 1;
       document.getElementById("mCat").textContent = (CATS.find(c => c.id === item.cat) || { ru: item.cat })[st.lang];
       document.getElementById("mSku").textContent = `Арт. ${item.sku}`;
@@ -679,27 +698,67 @@
       document.getElementById("mAddBtn").textContent = t.mAdd;
       document.getElementById("mPhotoBox").innerHTML = renderImg(item);
       document.getElementById("mQtyInput").value = 1;
+      buildOptionButtons();
       syncItemModal();
       const m = document.getElementById("itemModal");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      syncBodyLock();
     }
 
     function closeItemModal() {
       const m = document.getElementById("itemModal");
       m.classList.add("hidden");
       m.classList.remove("flex");
+      syncBodyLock();
+    }
+
+    function buildOptionButtons() {
+      const item = st.curItem;
+      if (!item) return;
+
+      const diamBox = document.getElementById("mDiamList");
+      diamBox.innerHTML = "";
+      item.diams.forEach((d, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.idx = String(idx);
+        btn.textContent = d;
+        btn.addEventListener("click", () => {
+          st.diamIndex = idx;
+          syncItemModal();
+        });
+        diamBox.appendChild(btn);
+      });
+
+      const threadBox = document.getElementById("mThreadList");
+      threadBox.innerHTML = "";
+      item.threads.forEach((th, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.idx = String(idx);
+        btn.textContent = th;
+        btn.addEventListener("click", () => {
+          st.threadIndex = idx;
+          syncItemModal();
+        });
+        threadBox.appendChild(btn);
+      });
     }
 
     function syncItemModal() {
       const item = st.curItem;
       if (!item) return;
-      document.getElementById("mDiamList").innerHTML = item.diams.map(d =>
-        `<button type="button" onclick="st.diam='${d.replace(/'/g, "\\'")}';syncItemModal();" class="font-mono-art px-3 py-1.5 rounded-xl text-xs font-bold border ${d === st.diam ? "bg-[#0A58CA] text-white border-[#0A58CA]" : "bg-slate-50 text-slate-700 border-slate-200"}">${d}</button>`
-      ).join("");
-      document.getElementById("mThreadList").innerHTML = item.threads.map(th =>
-        `<button type="button" onclick="st.thread='${th.replace(/'/g, "\\'")}';syncItemModal();" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${th === st.thread ? "bg-[#0A58CA] text-white border-[#0A58CA]" : "bg-slate-50 text-slate-700 border-slate-200"}">${th}</button>`
-      ).join("");
+      document.querySelectorAll("#mDiamList button").forEach((btn, idx) => {
+        btn.className = idx === st.diamIndex
+          ? "font-mono-art px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-[#0A58CA] bg-[#0A58CA] text-white"
+          : "font-mono-art px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700";
+      });
+      document.querySelectorAll("#mThreadList button").forEach((btn, idx) => {
+        btn.className = idx === st.threadIndex
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-[#0A58CA] bg-[#0A58CA] text-white"
+          : "px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700";
+      });
       document.getElementById("mTotalPrice").textContent = `${(item.price * st.qty).toLocaleString("ru-RU")} сум`;
     }
 
@@ -718,10 +777,12 @@
     function addModalToCart() {
       const item = st.curItem;
       if (!item) return;
+      const diam = item.diams[st.diamIndex] || item.diams[0];
+      const thread = item.threads[st.threadIndex] || item.threads[0];
       st.cart.push({
         sku: item.sku,
         title: item.ru,
-        variant: `${st.diam}, ${st.thread}`,
+        variant: `${diam}, ${thread}`,
         qty: st.qty,
         unit: item.unit,
         price: item.price
@@ -740,12 +801,14 @@
       const m = document.getElementById("calcModal");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      syncBodyLock();
     }
 
     function closeCalc() {
       const m = document.getElementById("calcModal");
       m.classList.add("hidden");
       m.classList.remove("flex");
+      syncBodyLock();
     }
 
     function setPitch(p) {
@@ -808,12 +871,14 @@
       const m = document.getElementById("cartModal");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      syncBodyLock();
     }
 
     function closeCart() {
       const m = document.getElementById("cartModal");
       m.classList.add("hidden");
       m.classList.remove("flex");
+      syncBodyLock();
     }
 
     function renderCartList() {
@@ -868,13 +933,11 @@
         `Итого: ${total.toLocaleString("ru-RU")} сум`
       ].filter(Boolean).join("\n");
 
-      // Показываем готовый текст заказа сразу на экране, чтобы можно было сразу готовить или скопировать
       document.getElementById("orderForm").classList.add("hidden");
       document.getElementById("cartFooter").classList.add("hidden");
       document.getElementById("orderSummaryPre").textContent = summary;
       document.getElementById("orderDoneBox").classList.remove("hidden");
 
-      // Пытаемся передать данные в Telegram WebApp (если бот настроен на приём web_app_data)
       if (tg && typeof tg.sendData === "function") {
         try {
           tg.sendData(JSON.stringify({
@@ -902,7 +965,6 @@
       toast(TXT[st.lang].copied);
     }
 
-    // Запуск приложения при загрузке страницы
     syncFavBtn();
     setLang("ru");
   </script>
