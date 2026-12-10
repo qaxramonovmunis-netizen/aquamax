@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AquaMax — Инженерная сантехника</title>
+  <title>AquaMax — Каталог инженерной сантехники</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,7 +51,6 @@
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       overflow-x: hidden;
     }
-    /* Жёсткая блокировка прокрутки заднего фона при открытых окнах */
     body.modal-open {
       overflow: hidden !important;
       position: fixed;
@@ -75,9 +74,10 @@
 </head>
 <body class="min-h-screen flex justify-center bg-[#CBD5E1]">
 
-  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-[#F1F5F9] relative flex flex-col shadow-2xl border-x border-slate-300/70 pb-28">
+  <!-- ==================== СТРАНИЦА 1: КАТАЛОГ ПРОДУКЦИИ ==================== -->
+  <div id="catalogPage" class="w-full max-w-[480px] min-h-screen bg-[#F1F5F9] relative flex flex-col shadow-2xl border-x border-slate-300/70 pb-28">
 
-    <!-- ПРЕМИАЛЬНАЯ ТЁМНО-САПФИРОВАЯ ШАПКА -->
+    <!-- ШАПКА -->
     <header class="sticky top-0 z-30 bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#1E3A8A] text-white px-4 py-3 shadow-md">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -114,7 +114,7 @@
       </div>
     </header>
 
-    <!-- БАННЕР + КАЛЬКУЛЯТОР ТЁПЛОГО ПОЛА -->
+    <!-- БАННЕР + КАЛЬКУЛЯТОР -->
     <section class="px-4 pt-3.5 pb-1">
       <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card flex items-center justify-between gap-3">
         <div class="flex-1 min-w-0">
@@ -133,7 +133,7 @@
       </div>
     </section>
 
-    <!-- БЛОК «НЕДАВНИЕ ЗАКАЗЫ» (БЫСТРЫЙ ПОВТОР В ОДИН КЛИК) -->
+    <!-- НЕДАВНИЕ ЗАКАЗЫ -->
     <section class="px-4 pt-3 pb-1">
       <div class="flex items-center justify-between mb-2">
         <div class="flex items-center gap-1.5">
@@ -145,7 +145,7 @@
       <div id="recentOrdersBar" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- ПОИСК, БЫСТРЫЕ ФИЛЬТРЫ И КАТЕГОРИИ -->
+    <!-- ПОИСК И КАТЕГОРИИ -->
     <section class="sticky top-[64px] z-20 bg-[#F1F5F9]/95 backdrop-blur-md pt-2 pb-2 border-b border-slate-200/90">
       <div class="px-4">
         <div class="relative flex items-center">
@@ -170,9 +170,9 @@
       </div>
     </main>
 
-    <!-- НИЖНЯЯ ПЛАВАЮЩАЯ КОРЗИНА -->
+    <!-- ПЕРЕХОД НА ОТДЕЛЬНУЮ СТРАНИЦУ ОФОРМЛЕНИЯ ПОКУПКИ -->
     <div id="bottomCartBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#F1F5F9] via-[#F1F5F9]/95 to-transparent pointer-events-none">
-      <button type="button" onclick="openCart()" class="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#1D4ED8] hover:brightness-105 active:scale-[0.99] transition-all px-4 py-3.5 flex items-center justify-between shadow-float text-white">
+      <button type="button" onclick="openCheckoutPage()" class="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#1D4ED8] hover:brightness-105 active:scale-[0.99] transition-all px-4 py-3.5 flex items-center justify-between shadow-float text-white">
         <div class="flex items-center gap-3">
           <div id="cartCount" class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-mono-art font-extrabold text-sm">0</div>
           <div class="text-left">
@@ -180,12 +180,75 @@
             <div id="cartBarSub" class="text-[11px] text-blue-200 font-medium"></div>
           </div>
         </div>
-        <span id="cartBarSum" class="font-mono-art text-sm font-extrabold text-amber-300">0 сум</span>
+        <span id="cartBarSum" class="font-mono-art text-sm font-extrabold text-amber-300">0 сум →</span>
       </button>
     </div>
   </div>
 
-  <!-- МОДАЛКА ВЫБОРА ДИАМЕТРА (20, 25, 30, 40, 50), РЕЗЬБЫ И КОЛИЧЕСТВА -->
+  <!-- ==================== СТРАНИЦА 2: ОТДЕЛЬНАЯ СТРАНИЦА ПОКУПКИ / КОРЗИНЫ ==================== -->
+  <div id="checkoutPage" class="hidden w-full max-w-[480px] min-h-screen bg-[#F1F5F9] flex-col shadow-2xl border-x border-slate-300/70">
+
+    <!-- ШАПКА ОТДЕЛЬНОЙ СТРАНИЦЫ ПОКУПКИ -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] text-white px-4 py-3.5 flex items-center justify-between gap-2 shadow-md">
+      <button type="button" onclick="closeCheckoutPage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-extrabold">
+        <span>←</span>
+        <span id="backToCatalogBtn"></span>
+      </button>
+      <h2 id="checkoutPageTitle" class="text-[15px] font-extrabold tracking-tight"></h2>
+      <button type="button" onclick="clearCart()" id="clearCartBtn" class="text-xs font-bold text-blue-200 hover:text-amber-300 px-2 py-1"></button>
+    </header>
+
+    <!-- КОНТЕНТ ОТДЕЛЬНОЙ СТРАНИЦЫ ПОКУПКИ -->
+    <div class="p-4 space-y-4 flex-1 pb-32">
+
+      <!-- СПИСОК ВЫБРАННЫХ ТОВАРОВ -->
+      <section class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span id="checkoutItemsLabel" class="text-xs font-extrabold uppercase text-[#475569]"></span>
+          <button type="button" onclick="closeCheckoutPage()" id="addMoreItemsBtn" class="text-xs font-extrabold text-[#1D4ED8]"></button>
+        </div>
+        <div id="cartList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ФОРМА ОФОРМЛЕНИЯ ПОКУПКИ -->
+      <section id="orderForm" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card space-y-3">
+        <div id="checkoutFormTitle" class="text-xs font-extrabold uppercase text-[#475569]"></div>
+
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+          <button type="button" onclick="setMode('delivery')" id="mDel" class="py-2.5 rounded-lg text-xs font-extrabold bg-white text-[#0F172A] shadow-2xs"></button>
+          <button type="button" onclick="setMode('pickup')" id="mPick" class="py-2.5 rounded-lg text-xs font-bold text-slate-600"></button>
+        </div>
+
+        <div class="space-y-2.5">
+          <input id="inpName" type="text" autocomplete="name" class="w-full bg-slate-50 text-sm rounded-xl px-3.5 py-3 border border-slate-300/80 focus:bg-white focus:outline-none focus:border-[#1D4ED8]" />
+          <input id="inpPhone" type="tel" autocomplete="tel" class="w-full bg-slate-50 text-sm rounded-xl px-3.5 py-3 border border-slate-300/80 focus:bg-white focus:outline-none focus:border-[#1D4ED8]" />
+          <input id="inpNote" type="text" class="w-full bg-slate-50 text-xs rounded-xl px-3.5 py-3 border border-slate-300/80 focus:bg-white focus:outline-none focus:border-[#1D4ED8]" />
+        </div>
+      </section>
+
+      <!-- БЛОК «ВАШ ЗАКАЗ ГОТОВ!» -->
+      <section id="orderDoneBox" class="hidden bg-emerald-50 p-4 rounded-2xl border border-emerald-200 space-y-3 shadow-card">
+        <div id="orderDoneTitle" class="text-base font-extrabold text-emerald-900"></div>
+        <p id="orderDoneSub" class="text-xs text-emerald-800 font-medium"></p>
+        <pre id="orderSummaryPre" class="bg-white p-3.5 rounded-xl font-mono-art text-[11.5px] whitespace-pre-wrap border border-emerald-200/80 text-[#0F172A]"></pre>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="copyOrder()" id="copyOrderBtn" class="py-3 px-3 rounded-xl bg-[#0F172A] text-white text-xs font-extrabold"></button>
+          <button type="button" onclick="closeCheckoutPage()" id="closeDoneBtn" class="py-3 px-3 rounded-xl bg-[#1D4ED8] text-white text-xs font-extrabold"></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ФИКСИРОВАННАЯ НИЖНЯЯ ПАНЕЛЬ ПОДТВЕРЖДЕНИЯ ПОКУПКИ -->
+    <div id="cartFooter" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 p-4 bg-white border-t border-slate-200 shadow-2xl space-y-2.5">
+      <div class="flex items-center justify-between text-xs">
+        <span id="sumLabel" class="text-[#475569] font-bold"></span>
+        <span id="cartTotalSum" class="font-mono-art text-lg font-extrabold text-[#D97706]">0 сум</span>
+      </div>
+      <button type="button" onclick="sendOrder()" id="sendOrderBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#1D4ED8] hover:brightness-105 text-white font-extrabold text-sm shadow-float"></button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ВЫБОРА РАЗМЕРА И РЕЗЬБЫ -->
   <div id="itemModal" class="fixed inset-0 z-50 hidden items-end justify-center overscroll-none">
     <div onclick="closeItemModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
@@ -264,11 +327,11 @@
 
         <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2 text-xs">
           <div class="flex justify-between">
-            <span>Арт. 7052 (Труба +10%):</span>
+            <span>Арт. 7052 (Труба PE-RT +10%):</span>
             <span id="cPipe" class="font-mono-art font-extrabold"></span>
           </div>
           <div class="flex justify-between">
-            <span>Арт. 7051 (Коллектор):</span>
+            <span>Арт. 7051 (Коллекторная группа):</span>
             <span id="cManifold" class="font-mono-art font-extrabold text-[#1D4ED8]"></span>
           </div>
           <div class="flex justify-between">
@@ -283,52 +346,6 @@
           <span id="cAddBtn"></span>
           <span id="cTotal" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs"></span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА -->
-  <div id="cartModal" class="fixed inset-0 z-50 hidden items-end justify-center overscroll-none">
-    <div onclick="closeCart()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 shrink-0">
-        <h3 id="cartTitle" class="text-[15px] font-extrabold text-[#0F172A]"></h3>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="clearCart()" id="clearCartBtn" class="text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1"></button>
-          <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center text-sm font-extrabold">✕</button>
-        </div>
-      </div>
-
-      <div class="p-4 sheet-scroll space-y-3 flex-1">
-        <div id="cartList" class="space-y-2.5"></div>
-
-        <div id="orderForm" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85 space-y-2.5">
-          <div class="grid grid-cols-2 gap-1.5 bg-slate-200/75 p-1 rounded-xl">
-            <button type="button" onclick="setMode('delivery')" id="mDel" class="py-2 rounded-lg text-xs font-extrabold bg-white text-[#0F172A]"></button>
-            <button type="button" onclick="setMode('pickup')" id="mPick" class="py-2 rounded-lg text-xs font-bold text-slate-600"></button>
-          </div>
-          <input id="inpName" type="text" autocomplete="name" class="w-full bg-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-300/80 focus:outline-none focus:border-[#1D4ED8]" />
-          <input id="inpPhone" type="tel" autocomplete="tel" class="w-full bg-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-300/80 focus:outline-none focus:border-[#1D4ED8]" />
-          <input id="inpNote" type="text" class="w-full bg-white text-xs rounded-xl px-3.5 py-2.5 border border-slate-300/80 focus:outline-none focus:border-[#1D4ED8]" />
-        </div>
-
-        <div id="orderDoneBox" class="hidden bg-emerald-50 p-4 rounded-2xl border border-emerald-200 space-y-2.5">
-          <div id="orderDoneTitle" class="text-sm font-extrabold text-emerald-900"></div>
-          <p id="orderDoneSub" class="text-[11px] text-emerald-800 font-medium"></p>
-          <pre id="orderSummaryPre" class="bg-white p-3 rounded-xl font-mono-art text-[11px] whitespace-pre-wrap border border-emerald-200/80 text-[#0F172A]"></pre>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="copyOrder()" id="copyOrderBtn" class="py-2.5 px-3 rounded-xl bg-[#0F172A] text-white text-xs font-bold"></button>
-            <button type="button" onclick="closeCart()" id="closeDoneBtn" class="py-2.5 px-3 rounded-xl bg-[#1D4ED8] text-white text-xs font-bold"></button>
-          </div>
-        </div>
-      </div>
-
-      <div id="cartFooter" class="p-4 bg-white border-t border-slate-200/85 space-y-2.5 shrink-0">
-        <div class="flex items-center justify-between text-xs">
-          <span id="sumLabel" class="text-[#475569] font-semibold"></span>
-          <span id="cartTotalSum" class="font-mono-art text-base font-extrabold text-[#D97706]">0 сум</span>
-        </div>
-        <button type="button" onclick="sendOrder()" id="sendOrderBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#1D4ED8] hover:brightness-105 text-white font-extrabold text-sm shadow-float"></button>
       </div>
     </div>
   </div>
@@ -349,72 +366,82 @@
 
     const TXT = {
       ru: {
-        sub: "Инженерная сантехника • Размеры 20–50",
-        badge: "АРТИКУЛЫ 7013–7099 • В НАЛИЧИИ",
-        title: "Пресс-фитинги, PP-R, латунь и тёплый пол",
-        hSub: "Диаметры 20, 25, 30, 40, 50 мм, история заказов и быстрая сборка",
+        sub: "Водоснабжение • Отопление • Канализация",
+        badge: "КАТАЛОГ WATERPRO / AQUAMAX • СКЛАД",
+        title: "ППР, пресс-фитинги, латунь, канализация и тёплый пол",
+        hSub: "Стандартные диаметры 20–110 мм, резьбы 1/2\"–1 1/2\" и отдельная страница заказа",
         calcBtn: "Расчёт тёплого пола",
         recentTitle: "Недавние заказы",
         recentHint: "Повторить в 1 клик →",
         repeatBtn: "Повторить",
-        search: "Поиск по артикулу (7016, 7015...), диаметру 20–50 или названию...",
+        search: "Поиск по артикулу (7016, 4205, 1085...), диаметру или названию...",
         catTitle: "Каталог продукции",
         items: "поз.",
         pick: "Выбрать размер",
         empty: "Ничего не найдено",
         reset: "Сбросить фильтры",
-        cartTitle: "Корзина заказа",
-        cartEmpty: "Выберите товары из каталога",
+        cartTitle: "Оформить покупку",
+        cartEmpty: "Корзина пуста — добавьте товары из каталога",
+        backBtn: "Каталог",
+        checkoutTitle: "Оформление покупки",
+        checkoutItems: "Выбранные позиции",
+        addMore: "+ Добавить ещё",
+        checkoutForm: "Данные для доставки / сборки",
         clear: "Очистить",
         del: "🚚 Доставка",
         pickUp: "🏪 Самовывоз",
         namePh: "Ваше имя",
         phonePh: "+998 (90) 123-45-67",
-        notePh: "Адрес или комментарий",
-        sumLbl: "Итого:",
-        sendBtn: "Отправить заявку",
-        mDiam: "1. Выберите диаметр (20 / 25 / 30 / 40 / 50)",
-        mThread: "2. Тип соединения / резьбы",
+        notePh: "Адрес объекта или комментарий",
+        sumLbl: "Итого к оплате:",
+        sendBtn: "Подтвердить и отправить заказ",
+        mDiam: "1. Диаметр / размер",
+        mThread: "2. Исполнение / резьба",
         mQty: "Количество",
         mAdd: "Добавить в корзину",
         calcTitle: "Калькулятор тёплого пола",
         calcArea: "Площадь обогрева (м²)",
         calcAdd: "Добавить комплект",
         doneTitle: "✅ Ваш заказ готов!",
-        doneSub: "Заказ сохранён в «Недавние заказы» и готов к отправке:",
+        doneSub: "Заказ сохранён в «Недавние заказы» и передан менеджеру:",
         copyBtn: "📋 Скопировать",
-        closeDone: "Готово",
+        closeDone: "Вернуться в каталог",
         copied: "Скопировано",
         added: "Добавлено в корзину",
         repeated: "Заказ добавлен в корзину",
         needPhone: "Введите номер телефона"
       },
       uz: {
-        sub: "Muhandislik santexnikasi • O‘lchamlar 20–50",
-        badge: "ARTIKULLAR 7013–7099 • OMBORDA",
-        title: "Press-fitinglar, PP-R, latun va issiq pol",
-        hSub: "20, 25, 30, 40, 50 mm diametrlar, buyurtmalar tarixi va tez yig‘ish",
+        sub: "Suv ta’minoti • Isitish • Kanalizatsiya",
+        badge: "KATALOG WATERPRO / AQUAMAX • OMBOR",
+        title: "PPR, press-fitinglar, latun, kanalizatsiya va issiq pol",
+        hSub: "20–110 mm diametrlar, 1/2\"–1 1/2\" rezbalar va alohida buyurtma sahifasi",
         calcBtn: "Issiq pol hisobi",
         recentTitle: "Oxirgi buyurtmalar",
         recentHint: "1 bosishda takrorlash →",
         repeatBtn: "Takrorlash",
-        search: "Artikul (7016, 7015...), 20–50 diametr yoki nom bo‘yicha...",
+        search: "Artikul (7016, 4205, 1085...), diametr yoki nom bo‘yicha...",
         catTitle: "Mahsulotlar katalogi",
         items: "ta",
         pick: "O‘lcham tanlash",
         empty: "Hech narsa topilmadi",
         reset: "Filtrni tozalash",
-        cartTitle: "Buyurtma savati",
-        cartEmpty: "Katalogdan mahsulot tanlang",
+        cartTitle: "Xaridni rasmiylashtirish",
+        cartEmpty: "Savat bo‘sh — katalogdan mahsulot tanlang",
+        backBtn: "Katalog",
+        checkoutTitle: "Xarid sahifasi",
+        checkoutItems: "Tanlangan mahsulotlar",
+        addMore: "+ Yana qo‘shish",
+        checkoutForm: "Yetkazib berish ma’lumotlari",
         clear: "Tozalash",
         del: "🚚 Yetkazib berish",
         pickUp: "🏪 Olib ketish",
         namePh: "Ismingiz",
         phonePh: "+998 (90) 123-45-67",
         notePh: "Manzil yoki izoh",
-        sumLbl: "Jami:",
-        sendBtn: "Buyurtma yuborish",
-        mDiam: "1. Diametrni tanlang (20 / 25 / 30 / 40 / 50)",
+        sumLbl: "Jami to‘lov:",
+        sendBtn: "Buyurtmani tasdiqlash",
+        mDiam: "1. Diametr / o‘lcham",
         mThread: "2. Rezba / ulanish turi",
         mQty: "Miqdori",
         mAdd: "Savatga qo‘shish",
@@ -424,38 +451,43 @@
         doneTitle: "✅ Buyurtmangiz tayyor!",
         doneSub: "Buyurtma «Oxirgi buyurtmalar»ga saqlandi:",
         copyBtn: "📋 Nusxalash",
-        closeDone: "Yopish",
+        closeDone: "Katalogga qaytish",
         copied: "Nusxalandi",
         added: "Savatga qo‘shildi",
         repeated: "Buyurtma savatga qo‘shildi",
         needPhone: "Telefon raqamini kiriting"
       },
       en: {
-        sub: "Plumbing & Heating • Sizes 20–50",
-        badge: "SKUS 7013–7099 • IN STOCK",
-        title: "Press Fittings, PP-R, Brass & Floor Heating",
-        hSub: "20, 25, 30, 40, 50 mm sizes, recent order history & fast checkout",
+        sub: "Water Supply • Heating • Drainage",
+        badge: "WATERPRO / AQUAMAX CATALOG • IN STOCK",
+        title: "PPR, Press Fittings, Brass, Drainage & Floor Heating",
+        hSub: "Standard 20–110 mm sizes, 1/2\"–1 1/2\" threads & dedicated checkout page",
         calcBtn: "Floor Calc",
         recentTitle: "Recent Orders",
         recentHint: "Reorder in 1 tap →",
         repeatBtn: "Reorder",
-        search: "Search SKU (7016, 7015...), 20–50 size or item...",
+        search: "Search SKU (7016, 4205, 1085...), diameter or item...",
         catTitle: "Product Catalog",
         items: "items",
         pick: "Select Size",
         empty: "No items found",
         reset: "Reset filters",
-        cartTitle: "Order Cart",
-        cartEmpty: "Pick items from the catalog",
+        cartTitle: "Proceed to Checkout",
+        cartEmpty: "Cart is empty — pick items from catalog",
+        backBtn: "Catalog",
+        checkoutTitle: "Checkout",
+        checkoutItems: "Selected Items",
+        addMore: "+ Add More",
+        checkoutForm: "Delivery & Contact Details",
         clear: "Clear",
         del: "🚚 Delivery",
         pickUp: "🏪 Pickup",
         namePh: "Your name",
         phonePh: "+998 (90) 123-45-67",
-        notePh: "Address or comment",
+        notePh: "Site address or comment",
         sumLbl: "Total:",
-        sendBtn: "Send Order",
-        mDiam: "1. Choose Diameter (20 / 25 / 30 / 40 / 50)",
+        sendBtn: "Confirm & Send Order",
+        mDiam: "1. Diameter / Size",
         mThread: "2. Connection / Thread",
         mQty: "Quantity",
         mAdd: "Add to Cart",
@@ -463,9 +495,9 @@
         calcArea: "Heated area (m²)",
         calcAdd: "Add Kit",
         doneTitle: "✅ Your order is ready!",
-        doneSub: "Saved to Recent Orders and ready for dispatch:",
+        doneSub: "Saved to Recent Orders and sent to manager:",
         copyBtn: "📋 Copy",
-        closeDone: "Done",
+        closeDone: "Back to Catalog",
         copied: "Copied",
         added: "Added to cart",
         repeated: "Order added to cart",
@@ -480,39 +512,59 @@
       { id: "sale", ru: "Выгодно", uz: "Chegirma", en: "Deal" }
     ];
 
+    // Категории продукции в соответствии с линейкой WaterPro
     const CATS = [
       { id: "all", ru: "Все", uz: "Barchasi", en: "All" },
+      { id: "ppr", ru: "ППР трубы и фитинги", uz: "PPR quvur va fiting", en: "PPR" },
       { id: "press", ru: "Пресс-фитинги", uz: "Press-fitinglar", en: "Press" },
-      { id: "ppr", ru: "PP-R трубы", uz: "PP-R quvurlar", en: "PP-R" },
-      { id: "brass", ru: "Латунь", uz: "Latun", en: "Brass" },
-      { id: "sewer", ru: "Канализация", uz: "Kanalizatsiya", en: "Drainage" },
-      { id: "floor", ru: "Тёплый пол", uz: "Issiq pol", en: "Floor" }
+      { id: "brass", ru: "Латунь и краны", uz: "Latun va kranlar", en: "Brass" },
+      { id: "floor", ru: "PEX/PE-RT и коллекторы", uz: "PEX/PE-RT va kollektor", en: "Floor" },
+      { id: "sewer", ru: "Канализация PPH/PVC-U", uz: "Kanalizatsiya PPH/PVC-U", en: "Drainage" },
+      { id: "safety", ru: "Группы безопасности", uz: "Xavfsizlik guruhlari", en: "Safety" },
+      { id: "filter", ru: "Фильтры воды", uz: "Suv filtrlari", en: "Filters" }
     ];
 
-    // Все товары поддерживают размеры 20, 25, 30, 40, 50.
-    // Загрузи фото в ./img/7016.jpg, ./img/7015.jpg и т.д. — они подхватятся автоматически.
-    const STD_DIAMS = ["20 мм", "25 мм", "30 мм", "40 мм", "50 мм"];
-    const THREAD_DIAMS = ["20×1/2\"", "25×3/4\"", "30×1\"", "40×1 1/4\"", "50×1 1/2\""];
+    // Стандартные размерные ряды по инженерной сантехнике WaterPro
+    const PPR_PIPE_DIAMS = ["20 мм", "25 мм", "32 мм", "40 мм", "50 мм", "63 мм", "75 мм", "90 мм", "110 мм"];
+    const PPR_FIT_DIAMS = ["20 мм", "25 мм", "32 мм", "40 мм", "50 мм", "63 мм"];
+    const PPR_THREAD_DIAMS = ["20×1/2\"", "20×3/4\"", "25×1/2\"", "25×3/4\"", "32×1\"", "40×1 1/4\"", "50×1 1/2\""];
+    const PRESS_DIAMS = ["16 мм", "20 мм", "26 мм", "32 мм"];
+    const PRESS_THREAD_DIAMS = ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\"", "26×1\"", "32×1\""];
+    const BRASS_DIAMS = ["1/2\"", "3/4\"", "1\"", "1 1/4\"", "1 1/2\"", "2\""];
+    const SEWER_DIAMS = ["50 мм", "75 мм", "110 мм", "160 мм"];
+    const MANIFOLD_DIAMS = ["2 вых.", "3 вых.", "4 вых.", "5 вых.", "6 вых.", "8 вых.", "10 вых.", "12 вых."];
 
     const ITEMS = [
-      { sku: "7016", img: "./img/7016.jpg", cat: "press", tag: "hit", inStock: true, price: 24000, unit: "шт.", ru: "Отвод пресс 90° ВР", uz: "Press burchak 90° IR", en: "Press Elbow 90° Female", diams: THREAD_DIAMS, threads: ["ВР", "С креплением"] },
-      { sku: "7015", img: "./img/7015.jpg", cat: "press", tag: "hit", inStock: true, price: 19000, unit: "шт.", ru: "Адаптер пресс ВР", uz: "Press adapter IR", en: "Press Adapter Female", diams: THREAD_DIAMS, threads: ["Никель", "Латунь"] },
-      { sku: "7014", img: "./img/7014.jpg", cat: "press", tag: "stock", inStock: true, price: 18500, unit: "шт.", ru: "Адаптер пресс НР", uz: "Press adapter TR", en: "Press Adapter Male", diams: THREAD_DIAMS, threads: ["Никель", "Латунь"] },
-      { sku: "7013", img: "./img/7013.jpg", cat: "press", tag: "stock", inStock: true, price: 12000, unit: "шт.", ru: "Заглушка пресс", uz: "Press tiqin", en: "Press End Cap", diams: STD_DIAMS, threads: ["Пресс"] },
-      { sku: "7017", img: "./img/7017.jpg", cat: "press", tag: "sale", inStock: true, price: 16000, unit: "шт.", ru: "Муфта пресс прямая", uz: "Press mufta", en: "Press Coupling", diams: STD_DIAMS, threads: ["Пресс"] },
-      { sku: "7018", img: "./img/7018.jpg", cat: "press", tag: "hit", inStock: true, price: 27000, unit: "шт.", ru: "Тройник пресс", uz: "Press troynik", en: "Press Tee", diams: STD_DIAMS, threads: ["Пресс 3×"] },
-      { sku: "7031", img: "./img/7031.jpg", cat: "ppr", tag: "hit", inStock: true, price: 9500, unit: "м", ru: "Труба PP-R армир.", uz: "PP-R armir quvur", en: "PP-R Pipe", diams: STD_DIAMS, threads: ["PN20", "PN25"] },
-      { sku: "7032", img: "./img/7032.jpg", cat: "ppr", tag: "stock", inStock: true, price: 3000, unit: "шт.", ru: "Уголок PP-R 90°", uz: "PP-R burchak 90°", en: "PP-R Elbow 90°", diams: STD_DIAMS, threads: ["Под пайку"] },
-      { sku: "7034", img: "./img/7034.jpg", cat: "ppr", tag: "stock", inStock: true, price: 4200, unit: "шт.", ru: "Тройник PP-R", uz: "PP-R troynik", en: "PP-R Tee", diams: STD_DIAMS, threads: ["Под пайку"] },
-      { sku: "7036", img: "./img/7036.jpg", cat: "ppr", tag: "hit", inStock: true, price: 19500, unit: "шт.", ru: "Муфта комб. PP-R", uz: "PP-R rezbali mufta", en: "PP-R Threaded Socket", diams: THREAD_DIAMS, threads: ["ВР", "НР"] },
-      { sku: "7041", img: "./img/7041.jpg", cat: "brass", tag: "hit", inStock: true, price: 42000, unit: "шт.", ru: "Кран шаровой латунь", uz: "Latun sharli kran", en: "Brass Ball Valve", diams: STD_DIAMS, threads: ["ВР-ВР", "ВР-НР"] },
-      { sku: "7042", img: "./img/7042.jpg", cat: "brass", tag: "stock", inStock: true, price: 36000, unit: "шт.", ru: "Фильтр косой латунь", uz: "Latun qiya filtr", en: "Brass Y-Strainer", diams: STD_DIAMS, threads: ["ВР-ВР"] },
-      { sku: "7043", img: "./img/7043.jpg", cat: "brass", tag: "sale", inStock: true, price: 26000, unit: "шт.", ru: "Американка латунь", uz: "Latun amerika", en: "Brass Union", diams: STD_DIAMS, threads: ["ВР-НР", "ВР-ВР"] },
-      { sku: "7044", img: "./img/7044.jpg", cat: "brass", tag: "stock", inStock: true, price: 11000, unit: "шт.", ru: "Ниппель / футорка", uz: "Nippel / futorovka", en: "Brass Nipple", diams: STD_DIAMS, threads: ["НР-НР", "НР-ВР"] },
-      { sku: "7046", img: "./img/7046.jpg", cat: "sewer", tag: "stock", inStock: true, price: 22000, unit: "шт.", ru: "Труба канализации", uz: "Kanalizatsiya quvuri", en: "Drainage Pipe", diams: STD_DIAMS, threads: ["Внутр.", "Наруж."] },
-      { sku: "7047", img: "./img/7047.jpg", cat: "sewer", tag: "sale", inStock: true, price: 7500, unit: "шт.", ru: "Отвод / тройник кан.", uz: "Kan. burchak / troynik", en: "Drainage Bend / Tee", diams: STD_DIAMS, threads: ["45°", "90°"] },
-      { sku: "7051", img: "./img/7051.jpg", cat: "floor", tag: "hit", inStock: true, price: 780000, unit: "компл.", ru: "Коллектор тёплого пола", uz: "Issiq pol kollektori", en: "Floor Manifold", diams: STD_DIAMS, threads: ["1\" × 3/4\""] },
-      { sku: "7052", img: "./img/7052.jpg", cat: "floor", tag: "hit", inStock: true, price: 10500, unit: "м", ru: "Труба тёплого пола", uz: "Issiq pol quvuri", en: "Underfloor Pipe", diams: STD_DIAMS, threads: ["Бухта 100 м", "Бухта 200 м"] }
+      // Пресс-фитинги (артикулы WaterPro 7013–7017)
+      { sku: "7016", img: "./img/7016.jpg", cat: "press", tag: "hit", inStock: true, price: 24000, unit: "шт.", ru: "Отвод пресс 90° с ВР (A+F)", uz: "Press burchak 90° IR (A+F)", en: "Press Elbow 90° Female (A+F)", diams: PRESS_THREAD_DIAMS, threads: ["ВР", "С креплением"] },
+      { sku: "7015", img: "./img/7015.jpg", cat: "press", tag: "hit", inStock: true, price: 19000, unit: "шт.", ru: "Адаптер пресс с ВР (A+F)", uz: "Press adapter IR (A+F)", en: "Press Adapter Female (A+F)", diams: PRESS_THREAD_DIAMS, threads: ["Никель", "Латунь"] },
+      { sku: "7014", img: "./img/7014.jpg", cat: "press", tag: "stock", inStock: true, price: 18500, unit: "шт.", ru: "Адаптер пресс с НР (A+M)", uz: "Press adapter TR (A+M)", en: "Press Adapter Male (A+M)", diams: PRESS_THREAD_DIAMS, threads: ["Никель", "Латунь"] },
+      { sku: "7013", img: "./img/7013.jpg", cat: "press", tag: "stock", inStock: true, price: 12000, unit: "шт.", ru: "Заглушка пресс (A)", uz: "Press tiqin (A)", en: "Press End Cap (A)", diams: PRESS_DIAMS, threads: ["Пресс"] },
+      { sku: "7017", img: "./img/7017.jpg", cat: "press", tag: "hit", inStock: true, price: 29000, unit: "шт.", ru: "Тройник редукционный с ВР (A+A+F)", uz: "Reduksion troynik IR (A+A+F)", en: "Reducing Tee Female (A+A+F)", diams: ["20×1/2\"×20", "26×1/2\"×26", "26×3/4\"×26", "32×3/4\"×32"], threads: ["ВР"] },
+
+      // ППР трубы и фитинги (включая арт. 1085 Тройник двухплоскостной)
+      { sku: "1085", img: "./img/1085.jpg", cat: "ppr", tag: "hit", inStock: true, price: 8500, unit: "шт.", ru: "Тройник двухплоскостной ППР", uz: "Ikki tekislikli troynik PPR", en: "Two-Plane PPR Tee", diams: PPR_FIT_DIAMS, threads: ["Под пайку"] },
+      { sku: "7031", img: "./img/7031.jpg", cat: "ppr", tag: "hit", inStock: true, price: 9500, unit: "м", ru: "Труба ППР армированная", uz: "PPR armaturalangan quvur", en: "PPR Reinforced Pipe", diams: PPR_PIPE_DIAMS, threads: ["PN20", "PN25"] },
+      { sku: "7032", img: "./img/7032.jpg", cat: "ppr", tag: "stock", inStock: true, price: 3200, unit: "шт.", ru: "Уголок ППР 90° / 45°", uz: "PPR burchak 90° / 45°", en: "PPR Elbow 90° / 45°", diams: PPR_FIT_DIAMS, threads: ["90°", "45°"] },
+      { sku: "7036", img: "./img/7036.jpg", cat: "ppr", tag: "hit", inStock: true, price: 19500, unit: "шт.", ru: "Муфта комбинированная ППР", uz: "PPR rezbali mufta", en: "PPR Threaded Coupling", diams: PPR_THREAD_DIAMS, threads: ["ВР", "НР"] },
+
+      // Латунная и запорная арматура (включая арт. 4204, 4205 Диэлектрические муфты)
+      { sku: "4205", img: "./img/4205.jpg", cat: "brass", tag: "hit", inStock: true, price: 28000, unit: "шт.", ru: "Диэлектрическая муфта Н/Р - В/Р", uz: "Dielektrik mufta TR - IR", en: "Dielectric Union Male-Female", diams: BRASS_DIAMS, threads: ["Н/Р - В/Р"] },
+      { sku: "4204", img: "./img/4204.jpg", cat: "brass", tag: "stock", inStock: true, price: 27000, unit: "шт.", ru: "Диэлектрическая муфта Н/Р - Н/Р", uz: "Dielektrik mufta TR - TR", en: "Dielectric Union Male-Male", diams: BRASS_DIAMS, threads: ["Н/Р - Н/Р"] },
+      { sku: "7041", img: "./img/7041.jpg", cat: "brass", tag: "hit", inStock: true, price: 42000, unit: "шт.", ru: "Кран шаровой латунный", uz: "Latun sharli kran", en: "Brass Ball Valve", diams: BRASS_DIAMS, threads: ["ВР-ВР", "ВР-НР", "С американкой"] },
+      { sku: "7043", img: "./img/7043.jpg", cat: "brass", tag: "sale", inStock: true, price: 26000, unit: "шт.", ru: "Сгон-американка латунная", uz: "Latun amerika", en: "Brass Union", diams: BRASS_DIAMS, threads: ["ВР-НР", "ВР-ВР"] },
+
+      // PEX / PE-RT и коллекторные группы
+      { sku: "7051", img: "./img/7051.jpg", cat: "floor", tag: "hit", inStock: true, price: 780000, unit: "компл.", ru: "Коллекторная группа с расходомерами", uz: "Kollektor guruhi", en: "Manifold Group with Flowmeters", diams: MANIFOLD_DIAMS, threads: ["1\" × 3/4\" Евроконус"] },
+      { sku: "7052", img: "./img/7052.jpg", cat: "floor", tag: "hit", inStock: true, price: 10500, unit: "м", ru: "Труба PE-RT / PEX-a тёплый пол", uz: "PE-RT / PEX-a issiq pol quvuri", en: "PE-RT / PEX-a Underfloor Pipe", diams: ["16×2.0 мм", "20×2.0 мм"], threads: ["Бухта 100 м", "Бухта 200 м"] },
+
+      // Канализация PPH / PVC-U
+      { sku: "7046", img: "./img/7046.jpg", cat: "sewer", tag: "stock", inStock: true, price: 22000, unit: "шт.", ru: "Труба канализационная PVC-U / PPH", uz: "Kanalizatsiya quvuri PVC-U / PPH", en: "PVC-U / PPH Drainage Pipe", diams: SEWER_DIAMS, threads: ["Внутр. (серая)", "Наруж. (рыжая)"] },
+      { sku: "7047", img: "./img/7047.jpg", cat: "sewer", tag: "sale", inStock: true, price: 7500, unit: "шт.", ru: "Отвод / тройник канализационный", uz: "Kanalizatsiya burchak / troynik", en: "Drainage Bend / Tee", diams: ["50 мм", "110 мм", "110×50 мм"], threads: ["45°", "87° / 90°"] },
+
+      // Группы безопасности и фильтры
+      { sku: "7061", img: "./img/7061.jpg", cat: "safety", tag: "hit", inStock: true, price: 165000, unit: "компл.", ru: "Группа безопасности котла латунь", uz: "Qozon xavfsizlik guruhi", en: "Boiler Safety Group", diams: ["1\" ВР"], threads: ["3 бар (манометр + воздухоотводчик)"] },
+      { sku: "7071", img: "./img/7071.jpg", cat: "filter", tag: "hit", inStock: true, price: 145000, unit: "компл.", ru: "Магистральный фильтр очистки воды", uz: "Magistral suv filtri", en: "Mainline Water Filter Housing", diams: ["1/2\"", "3/4\"", "1\""], threads: ["10\" Slim", "10\" Big Blue"] }
     ];
 
     const DEFAULT_RECENT = [
@@ -521,17 +573,17 @@
         date: "Сегодня",
         total: 420000,
         items: [
-          { sku: "7016", title: "Отвод пресс 90° ВР", variant: "20×1/2\", ВР", qty: 10, unit: "шт.", price: 24000 },
-          { sku: "7017", title: "Муфта пресс прямая", variant: "25 мм, Пресс", qty: 10, unit: "шт.", price: 18000 }
+          { sku: "7016", title: "Отвод пресс 90° с ВР (A+F)", variant: "20×1/2\", ВР", qty: 10, unit: "шт.", price: 24000 },
+          { sku: "7031", title: "Труба ППР армированная", variant: "25 мм, PN20", qty: 20, unit: "м", price: 9500 }
         ]
       },
       {
         id: "ORD-103",
         date: "Вчера",
-        total: 570000,
+        total: 465000,
         items: [
-          { sku: "7031", title: "Труба PP-R армир.", variant: "25 мм, PN20", qty: 40, unit: "м", price: 9500 },
-          { sku: "7015", title: "Адаптер пресс ВР", variant: "25×3/4\", Латунь", qty: 10, unit: "шт.", price: 19000 }
+          { sku: "4205", title: "Диэлектрическая муфта Н/Р - В/Р", variant: "3/4\", Н/Р - В/Р", qty: 5, unit: "шт.", price: 28000 },
+          { sku: "7041", title: "Кран шаровой латунный", variant: "3/4\", ВР-ВР", qty: 8, unit: "шт.", price: 42000 }
         ]
       }
     ];
@@ -563,21 +615,19 @@
     };
 
     function syncBodyLock() {
-      const anyOpen = ["itemModal", "calcModal", "cartModal"].some(id => {
+      const anyModalOpen = ["itemModal", "calcModal"].some(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains("hidden");
       });
-      if (anyOpen && !document.body.classList.contains("modal-open")) {
+      if (anyModalOpen && !document.body.classList.contains("modal-open")) {
         st.scrollY = window.scrollY || 0;
         document.body.style.top = `-${st.scrollY}px`;
         document.body.classList.add("modal-open");
-      } else if (!anyOpen && document.body.classList.contains("modal-open")) {
+      } else if (!anyModalOpen && document.body.classList.contains("modal-open")) {
         document.body.classList.remove("modal-open");
         document.body.style.top = "";
         window.scrollTo(0, st.scrollY);
       }
-      const bar = document.getElementById("bottomCartBar");
-      if (bar) bar.classList.toggle("hidden", anyOpen);
     }
 
     function toast(msg) {
@@ -621,6 +671,12 @@
       document.getElementById("catalogTitle").textContent = t.catTitle;
       document.getElementById("emptyTitle").textContent = t.empty;
       document.getElementById("resetBtn").textContent = t.reset;
+
+      document.getElementById("backToCatalogBtn").textContent = t.backBtn;
+      document.getElementById("checkoutPageTitle").textContent = t.checkoutTitle;
+      document.getElementById("checkoutItemsLabel").textContent = t.checkoutItems;
+      document.getElementById("addMoreItemsBtn").textContent = t.addMore;
+      document.getElementById("checkoutFormTitle").textContent = t.checkoutForm;
       document.getElementById("clearCartBtn").textContent = t.clear;
       document.getElementById("mDel").textContent = t.del;
       document.getElementById("mPick").textContent = t.pickUp;
@@ -633,11 +689,13 @@
       document.getElementById("orderDoneSub").textContent = t.doneSub;
       document.getElementById("copyOrderBtn").textContent = t.copyBtn;
       document.getElementById("closeDoneBtn").textContent = t.closeDone;
+
       renderRecentOrders();
       renderQuick();
       renderCats();
       renderGrid();
       renderCartBar();
+      renderCartList();
     }
 
     function renderRecentOrders() {
@@ -764,6 +822,7 @@
       empty.classList.add("hidden");
       grid.innerHTML = list.map(item => {
         const fav = st.favs.includes(item.sku);
+        const sizesPreview = item.diams.slice(0, 4).join(" · ");
         return `
           <article class="bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-card flex flex-col justify-between">
             <div>
@@ -776,7 +835,7 @@
                 <span class="font-mono-art text-[11px] font-extrabold text-[#D97706]">${item.price.toLocaleString("ru-RU")}</span>
               </div>
               <h3 onclick="openItemModal('${item.sku}')" class="mt-1.5 text-[12.5px] font-extrabold text-[#0F172A] leading-snug line-clamp-2 cursor-pointer">${item[st.lang] || item.ru}</h3>
-              <p class="text-[10px] font-mono-art text-slate-500 truncate mt-0.5">20 · 25 · 30 · 40 · 50</p>
+              <p class="text-[10px] font-mono-art text-slate-500 truncate mt-0.5">${sizesPreview}</p>
             </div>
             <button type="button" onclick="openItemModal('${item.sku}')" class="mt-2.5 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-[11.5px] font-bold transition-all">${t.pick}</button>
           </article>
@@ -944,9 +1003,9 @@
     function addCalcKit() {
       const d = calcData();
       st.cart.push(
-        { sku: "7052", title: "Труба тёплого пола", variant: `${d.area} м², шаг ${st.pitch} см`, qty: d.pipe, unit: "м", price: 10500 },
-        { sku: "7051", title: "Коллектор тёплого пола", variant: `${d.ports} вых.`, qty: 1, unit: "компл.", price: 780000 },
-        { sku: "7054", title: "Евроконус 20×3/4\"", variant: "Латунь", qty: d.cones, unit: "шт.", price: 9000 }
+        { sku: "7052", title: "Труба PE-RT / PEX-a тёплый пол", variant: `${d.area} м², шаг ${st.pitch} см`, qty: d.pipe, unit: "м", price: 10500 },
+        { sku: "7051", title: "Коллекторная группа", variant: `${d.ports} вых.`, qty: 1, unit: "компл.", price: 780000 },
+        { sku: "7054", title: "Евроконус 16×3/4\"", variant: "Латунь", qty: d.cones, unit: "шт.", price: 9000 }
       );
       closeCalc();
       renderCartBar();
@@ -961,28 +1020,31 @@
       const t = TXT[st.lang];
       const total = cartTotal();
       document.getElementById("cartCount").textContent = st.cart.length;
-      document.getElementById("cartBarSum").textContent = `${total.toLocaleString("ru-RU")} сум`;
+      document.getElementById("cartBarSum").textContent = `${total.toLocaleString("ru-RU")} сум →`;
       document.getElementById("cartBarTitle").textContent = st.cart.length ? `${t.cartTitle} (${st.cart.length})` : t.cartTitle;
       document.getElementById("cartBarSub").textContent = st.cart.length ? st.cart.map(x => `${x.sku}×${x.qty}`).join(", ") : t.cartEmpty;
     }
 
-    function openCart() {
-      document.getElementById("cartTitle").textContent = TXT[st.lang].cartTitle;
+    // ОТДЕЛЬНАЯ СТРАНИЦА ПОКУПКИ: переключаем вид между catalogPage и checkoutPage
+    function openCheckoutPage() {
       document.getElementById("orderDoneBox").classList.add("hidden");
       document.getElementById("orderForm").classList.remove("hidden");
       document.getElementById("cartFooter").classList.remove("hidden");
       renderCartList();
-      const m = document.getElementById("cartModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-      syncBodyLock();
+
+      document.getElementById("catalogPage").classList.add("hidden");
+      const checkout = document.getElementById("checkoutPage");
+      checkout.classList.remove("hidden");
+      checkout.classList.add("flex");
+      window.scrollTo(0, 0);
     }
 
-    function closeCart() {
-      const m = document.getElementById("cartModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-      syncBodyLock();
+    function closeCheckoutPage() {
+      const checkout = document.getElementById("checkoutPage");
+      checkout.classList.add("hidden");
+      checkout.classList.remove("flex");
+      document.getElementById("catalogPage").classList.remove("hidden");
+      window.scrollTo(0, 0);
     }
 
     function renderCartList() {
@@ -990,17 +1052,17 @@
       document.getElementById("cartTotalSum").textContent = `${cartTotal().toLocaleString("ru-RU")} сум`;
       const box = document.getElementById("cartList");
       if (!st.cart.length) {
-        box.innerHTML = `<div class="text-center py-5 text-xs text-slate-400 font-semibold">${t.cartEmpty}</div>`;
+        box.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 font-semibold">${t.cartEmpty}</div>`;
         return;
       }
       box.innerHTML = st.cart.map((x, idx) => `
         <div class="bg-slate-50 border border-slate-200/85 rounded-2xl p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="font-mono-art text-[11px] font-extrabold text-[#1D4ED8]">Арт. ${x.sku} • <span class="font-sans text-[#0F172A]">${x.title}</span></div>
-            <div class="text-[11px] text-[#475569]">${x.variant}</div>
-            <div class="font-mono-art text-xs font-bold mt-0.5">${x.qty} ${x.unit} = ${(x.qty * x.price).toLocaleString("ru-RU")} сум</div>
+            <div class="text-[11px] text-[#475569] mt-0.5">${x.variant}</div>
+            <div class="font-mono-art text-xs font-extrabold text-[#D97706] mt-1">${x.qty} ${x.unit} × ${x.price.toLocaleString("ru-RU")} = ${(x.qty * x.price).toLocaleString("ru-RU")} сум</div>
           </div>
-          <button type="button" onclick="st.cart.splice(${idx},1);renderCartList();renderCartBar();" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold">✕</button>
+          <button type="button" onclick="st.cart.splice(${idx},1);renderCartList();renderCartBar();" class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 text-xs font-extrabold shrink-0">✕</button>
         </div>
       `).join("");
     }
@@ -1013,8 +1075,8 @@
 
     function setMode(m) {
       st.mode = m;
-      document.getElementById("mDel").className = m === "delivery" ? "py-2 rounded-lg text-xs font-extrabold bg-white text-[#0F172A]" : "py-2 rounded-lg text-xs font-bold text-slate-600";
-      document.getElementById("mPick").className = m === "pickup" ? "py-2 rounded-lg text-xs font-extrabold bg-white text-[#0F172A]" : "py-2 rounded-lg text-xs font-bold text-slate-600";
+      document.getElementById("mDel").className = m === "delivery" ? "py-2.5 rounded-lg text-xs font-extrabold bg-white text-[#0F172A] shadow-2xs" : "py-2.5 rounded-lg text-xs font-bold text-slate-600";
+      document.getElementById("mPick").className = m === "pickup" ? "py-2.5 rounded-lg text-xs font-extrabold bg-white text-[#0F172A] shadow-2xs" : "py-2.5 rounded-lg text-xs font-bold text-slate-600";
     }
 
     function sendOrder() {
@@ -1030,7 +1092,6 @@
       const orderNum = "ORD-" + String(Math.floor(105 + Math.random() * 890));
       const nowTime = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
 
-      // Сохраняем в «Недавние заказы»
       const newOrderRecord = {
         id: orderNum,
         date: `Сегодня, ${nowTime}`,
@@ -1074,6 +1135,7 @@
 
       st.cart = [];
       renderCartBar();
+      renderCartList();
     }
 
     function copyOrder() {
