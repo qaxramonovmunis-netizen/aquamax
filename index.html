@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aquamax — Инженерная сантехника | Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            surface: '#F2F5F9',
+            card: '#FFFFFF',
+            ink: '#17202A',
+            muted: '#5F6C7B',
+            cobalt: '#0A58CA',
+            cobaltDark: '#084298',
+            brass: '#B45309',
+          },
+          boxShadow: {
+            card: '0 2px 8px -2px rgba(23, 32, 42, 0.05), 0 1px 2px rgba(23, 32, 42, 0.04)',
+            float: '0 14px 28px -6px rgba(10, 88, 202, 0.36)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #E2E8F0;
+      color: #17202A;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-mono-art {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .hardware-studio-box {
+      background:
+        radial-gradient(circle at 50% 30%, #FFFFFF 0%, #EEF2F7 62%, #E2E8F0 100%);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .hardware-studio-modal {
+      background:
+        radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E8EEF5 70%, #DCE4EE 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#E2E8F0]">
+
+  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-[#F2F5F9] relative flex flex-col shadow-2xl border-x border-slate-200/90 pb-28">
+
+    <!-- 1. TOP HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Aquamax Brand Emblem -->
+          <div class="h-10 px-2.5 rounded-2xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/90 flex flex-col items-center justify-center shadow-2xs shrink-0">
+            <svg class="w-7 h-3.5" viewBox="0 0 80 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 13L54 3L51 11L64 11L6 13Z" fill="#DC2626"/>
+              <path d="M74 20L26 30L29 22L16 22L74 20Z" fill="#0A58CA"/>
+            </svg>
+            <span class="font-extrabold text-[7.5px] tracking-wider text-[#17202A] leading-none mt-0.5">AQUAMAX</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-[16px] tracking-tight text-[#17202A] leading-none">AQUAMAX</span>
+              <span class="font-mono-art px-1.5 py-0.5 rounded-md bg-blue-50 text-[#0A58CA] border border-blue-200/70 text-[9.5px] font-bold">@aquamax_7_bot</span>
+            </div>
+            <span id="headerSubtitle" class="text-[11px] font-medium text-[#5F6C7B] block truncate mt-0.5">
+              Инженерная сантехника • Каталог по артикулам
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="toggleFavoritesFilter()"
+            id="favHeaderBtn"
+            class="w-8 h-8 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 transition-colors relative"
+            aria-label="Favorites"
+          >
+            <svg id="favHeaderIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span id="favCountDot" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white font-mono-art text-[9px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/90" role="group">
+            <button type="button" onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold transition-all">RU</button>
+            <button type="button" onclick="setLanguage('uz')" id="lang-uz" class="lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold transition-all">UZ</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold transition-all">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO BANNER + CALCULATOR LAUNCHER -->
+    <section class="px-4 pt-3.5 pb-1">
+      <div class="bg-gradient-to-br from-white via-white to-blue-50/40 rounded-2xl p-4 border border-slate-200/85 shadow-card flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <div class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#B45309] mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="heroBadge">АРТИКУЛЫ 7013–7099 • СКЛАД</span>
+          </div>
+          <h1 id="heroTitle" class="text-[16px] leading-snug font-extrabold tracking-tight text-[#17202A]">
+            Пресс-фитинги, PP-R, латунь и тёплый пол
+          </h1>
+          <p id="heroSubtitle" class="text-[11px] text-[#5F6C7B] font-medium mt-1 leading-snug">
+            Быстрый поиск по артикулу для ввода в программу на ПК и расчёт тёплого пола.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="openCalculatorModal()"
+          class="shrink-0 bg-gradient-to-b from-[#0D6EFD] to-[#0A58CA] hover:from-[#0A58CA] hover:to-[#084298] active:scale-95 transition-all text-white rounded-2xl px-3 py-3 flex flex-col items-center justify-center text-center w-[98px] shadow-md shadow-blue-700/20"
+        >
+          <svg class="w-5 h-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="10" x2="10" y2="10"/>
+            <line x1="14" y1="10" x2="16" y2="10"/>
+            <line x1="8" y1="14" x2="10" y2="14"/>
+            <line x1="14" y1="14" x2="16" y2="14"/>
+            <line x1="8" y1="18" x2="16" y2="18"/>
+          </svg>
+          <span id="calcBtnLabel" class="text-[10px] font-extrabold leading-tight">
+            Расчёт тёплого пола
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SEARCH, QUICK FILTERS & CATEGORIES -->
+    <section class="sticky top-[64px] z-20 bg-[#F2F5F9]/95 backdrop-blur-md pt-2.5 pb-2 border-b border-slate-200/80">
+      <div class="px-4">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Артикул (7016, 7015, 7014, 7013), товар или диаметр..."
+            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-[12.5px] font-medium rounded-xl pl-10 pr-9 py-2.5 border border-slate-200/90 shadow-2xs focus:outline-none focus:border-[#0A58CA] focus:ring-2 focus:ring-blue-600/15 transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 w-6 h-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs hover:bg-slate-200"
+            aria-label="Clear"
+          >✕</button>
+        </div>
+      </div>
+
+      <div id="quickFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 pt-2"></div>
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 pt-2 pb-0.5"></div>
+    </section>
+
+    <!-- 4. PRODUCT GRID -->
+    <main class="px-4 pt-3 flex-1">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 id="sectionHeading" class="text-[14px] font-extrabold text-[#17202A] tracking-tight">Каталог продукции</h2>
+        <span id="itemsCounter" class="font-mono-art text-[11px] font-semibold text-[#5F6C7B] bg-white px-2.5 py-0.5 rounded-full border border-slate-200/90">0 поз.</span>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
+
+      <div id="emptyState" class="hidden py-12 text-center bg-white rounded-2xl border border-slate-200/90 p-6 mt-2">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+        <p id="emptyTitle" class="text-sm font-extrabold text-[#17202A]">Ничего не найдено</p>
+        <p id="emptyDesc" class="text-xs text-[#5F6C7B] mt-1">Попробуйте другой артикул (например, 7016) или сбросьте фильтры</p>
+        <button type="button" onclick="resetFilters()" id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-[#0A58CA] text-white text-xs font-bold">
+          Сбросить фильтры
+        </button>
+      </div>
+    </main>
+
+    <!-- 5. FLOATING CART BAR -->
+    <div id="floatingCartBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#F2F5F9] via-[#F2F5F9]/95 to-transparent pointer-events-none">
+      <button
+        type="button"
+        onclick="openCartDrawer()"
+        class="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-[#0A58CA] to-[#084298] hover:brightness-105 active:scale-[0.99] transition-all px-4 py-3.5 flex items-center justify-between shadow-float text-white"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-white/15 border border-white/15 flex items-center justify-center font-mono-art font-extrabold text-sm" id="cartCountBadge">
+            0
+          </div>
+          <div class="text-left">
+            <div id="cartBarTitle" class="text-xs font-extrabold leading-tight">Корзина заказа</div>
+            <div id="cartBarSub" class="text-[11px] text-blue-100 font-medium">Выберите товары из каталога</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="cartBarTotal" class="font-mono-art text-sm font-extrabold">0 сум</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </div>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- PRODUCT CONFIGURATOR MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-end justify-center">
+    <div onclick="closeProductModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 pt-3.5 pb-2.5 border-b border-slate-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalCategoryBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-[#0A58CA] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full truncate">
+            Категория
+          </span>
+          <span id="modalStockBadge" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full shrink-0">
+            ● В наличии
+          </span>
+        </div>
+        <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm hover:bg-slate-200 shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4">
+        <div class="flex gap-3.5 items-center bg-slate-50/90 p-3 rounded-2xl border border-slate-200/85">
+          <div id="modalSvgBox" class="w-24 h-24 rounded-2xl hardware-studio-modal flex items-center justify-center shrink-0 p-2"></div>
+          <div class="min-w-0 flex-1">
+            <div class="inline-flex items-center gap-1 rounded-md overflow-hidden border border-slate-300/90 mb-1">
+              <span id="modalArtPrefix" class="bg-[#0A58CA] text-white text-[10px] font-bold px-1.5 py-0.5">Артикул:</span>
+              <span id="modalActiveArt" class="font-mono-art bg-white text-[#17202A] text-[11px] font-extrabold px-1.5 py-0.5">7016</span>
+            </div>
+            <h3 id="modalProductName" class="text-[14.5px] font-extrabold text-[#17202A] leading-snug">
+              Название товара
+            </h3>
+            <p id="modalProductDesc" class="text-[11px] text-[#5F6C7B] mt-0.5 leading-snug">
+              Техническое описание
+            </p>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="modalBasePrice" class="font-mono-art text-base font-extrabold text-[#B45309]">24 000 сум</span>
+              <span id="modalUnitLabel" class="text-[11px] font-semibold text-slate-400">/ шт.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 px-3.5 py-2.5 rounded-2xl">
+          <div class="min-w-0">
+            <div id="modalArtHelperLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#5F6C7B]">
+              Код для набора на компьютере
+            </div>
+            <div id="modalArtFullLine" class="font-mono-art text-xs font-extrabold text-[#17202A] mt-0.5">
+              7016 • 16×1/2"
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="copyCurrentModalArt()"
+            id="modalCopyArtBtn"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 active:scale-95 text-[11px] font-extrabold text-[#0A58CA] border border-blue-200 transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="modalCopyArtText">Копировать</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label id="labelDiameter" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6C7B]">
+              1. Выберите диаметр / размер
+            </label>
+            <span id="selectedDiameterHint" class="font-mono-art text-xs font-bold text-[#0A58CA]"></span>
+          </div>
+          <div id="diameterOptions" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label id="labelThread" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6C7B]">
+              2. Тип соединения / резьбы
+            </label>
+          </div>
+          <div id="threadOptions" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div id="labelQuantity" class="text-xs font-extrabold text-[#17202A]">Количество</div>
+              <div id="modalSubtotalHint" class="text-[11px] text-[#5F6C7B]">Выберите или введите вручную</div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="stepModalQty(-1)"
+                class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#17202A] font-black text-lg flex items-center justify-center active:scale-95"
+              >−</button>
+              <div class="flex items-center bg-white border border-slate-200 rounded-xl px-2.5 h-9">
+                <input
+                  id="modalQtyInput"
+                  type="number"
+                  min="1"
+                  value="1"
+                  oninput="onModalQtyInput(this.value)"
+                  class="w-12 bg-transparent text-center text-[#17202A] font-mono-art font-extrabold text-sm focus:outline-none"
+                />
+                <span id="modalQtyUnit" class="text-xs font-semibold text-slate-400 ml-1">шт.</span>
+              </div>
+              <button
+                type="button"
+                onclick="stepModalQty(1)"
+                class="w-9 h-9 rounded-xl bg-[#0A58CA] text-white font-black text-lg flex items-center justify-center active:scale-95"
+              >+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-200/75">
+            <span id="bulkHintLabel" class="text-[11px] font-semibold text-slate-400 mr-auto">Быстро добавить:</span>
+            <button type="button" onclick="addBulkQty(10)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0A58CA] hover:text-[#0A58CA] transition-colors">+10</button>
+            <button type="button" onclick="addBulkQty(50)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0A58CA] hover:text-[#0A58CA] transition-colors">+50</button>
+            <button type="button" onclick="addBulkQty(100)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0A58CA] hover:text-[#0A58CA] transition-colors">+100</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-white border-t border-slate-200/85">
+        <button
+          type="button"
+          onclick="addConfiguredItemToCart()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] active:scale-[0.99] transition-all text-white font-extrabold text-sm flex items-center justify-between shadow-float"
+        >
+          <span id="addToCartBtnText">Добавить в корзину</span>
+          <span id="modalTotalBtnPrice" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs font-extrabold">24 000 сум</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNDERFLOOR HEATING CALCULATOR MODAL -->
+  <div id="calculatorModal" class="fixed inset-0 z-50 hidden items-end justify-center">
+    <div onclick="closeCalculatorModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#0A58CA] flex items-center justify-center font-bold text-sm">📐</span>
+          <h3 id="calcModalTitle" class="text-[15px] font-extrabold text-[#17202A]">Калькулятор тёплого пола</h3>
+        </div>
+        <button type="button" onclick="closeCalculatorModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4">
+        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85">
+          <div class="flex items-center justify-between mb-2">
+            <label id="calcAreaLabel" class="text-xs font-bold text-slate-700">Площадь обогрева (м²)</label>
+            <span id="calcAreaDisplay" class="font-mono-art text-base font-extrabold text-[#0A58CA]">40 м²</span>
+          </div>
+          <input
+            id="calcAreaSlider"
+            type="range"
+            min="5"
+            max="250"
+            step="5"
+            value="40"
+            oninput="recalculateWarmFloor()"
+            class="w-full accent-[#0A58CA] cursor-pointer"
+          />
+          <div class="flex justify-between font-mono-art text-[10px] text-slate-400 font-semibold mt-1">
+            <span>5 м²</span>
+            <span>100 м²</span>
+            <span>250 м²</span>
+          </div>
+        </div>
+
+        <div>
+          <label id="calcPitchLabel" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6C7B] block mb-2">
+            Шаг укладки трубы
+          </label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onclick="setCalcPitch(15)"
+              id="pitchBtn15"
+              class="p-3 rounded-xl border-2 border-[#0A58CA] bg-blue-50/70 text-left transition-all"
+            >
+              <div class="text-xs font-extrabold text-[#17202A]">15 см (стандарт)</div>
+              <div class="text-[11px] text-[#5F6C7B] mt-0.5">~6.7 м трубы на 1 м²</div>
+            </button>
+            <button
+              type="button"
+              onclick="setCalcPitch(20)"
+              id="pitchBtn20"
+              class="p-3 rounded-xl border border-slate-200 bg-white text-left transition-all"
+            >
+              <div class="text-xs font-extrabold text-[#17202A]">20 см (эконом)</div>
+              <div class="text-[11px] text-[#5F6C7B] mt-0.5">~5.0 м трубы на 1 м²</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0A58CA]" id="calcResultHeader">
+            Рекомендуемый комплект Aquamax (артикулы)
+          </div>
+          <div class="flex items-center justify-between text-xs border-b border-slate-200/80 pb-2 gap-2">
+            <div class="min-w-0">
+              <span class="text-slate-700 font-semibold block" id="calcPipeLineLabel">Труба PEX-a 16×2.0 (+10%):</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7052</span>
+            </div>
+            <span class="font-mono-art font-extrabold text-sm text-[#17202A] shrink-0" id="calcResPipe">295 м</span>
+          </div>
+          <div class="flex items-center justify-between text-xs border-b border-slate-200/80 pb-2 gap-2">
+            <div class="min-w-0">
+              <span class="text-slate-700 font-semibold block" id="calcLoopsLineLabel">Коллектор с расходомерами:</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-[#0A58CA]" id="calcManifoldArt">Артикул: 7051</span>
+            </div>
+            <span class="font-mono-art font-extrabold text-sm text-[#0A58CA] shrink-0" id="calcResManifold">4 выхода</span>
+          </div>
+          <div class="flex items-center justify-between text-xs pt-0.5 gap-2">
+            <div class="min-w-0">
+              <span class="text-slate-700 font-semibold block" id="calcEuroLineLabel">Евроконусы 16×3/4":</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7054</span>
+            </div>
+            <span class="font-mono-art font-extrabold text-sm text-[#17202A] shrink-0" id="calcResCones">8 шт.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-white border-t border-slate-200/85">
+        <button
+          type="button"
+          onclick="addCalculatedKitToCart()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] text-white font-extrabold text-sm flex items-center justify-between shadow-float active:scale-[0.99]"
+        >
+          <span id="calcAddKitBtn">Добавить комплект в корзину</span>
+          <span id="calcKitTotalPrice" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs font-extrabold">0 сум</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden items-end justify-center">
+    <div onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🛒</span>
+          <h3 id="drawerTitle" class="text-[15px] font-extrabold text-[#17202A]">Корзина и оформление</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="copyAllCartArts()"
+            id="copyAllArtsBtn"
+            class="font-mono-art text-[10.5px] font-bold text-[#0A58CA] bg-blue-50 hover:bg-blue-100 border border-blue-200/80 px-2.5 py-1 rounded-lg transition-colors"
+          >
+            Артикулы
+          </button>
+          <button type="button" onclick="clearCart()" id="clearCartBtn" class="text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1">
+            Очистить
+          </button>
+          <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4 flex-1">
+        <div id="cartItemsContainer" class="space-y-2.5"></div>
+
+        <div id="checkoutFormSection" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85 space-y-3">
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-200/75 p-1 rounded-xl">
+            <button
+              type="button"
+              onclick="setDeliveryMode('delivery')"
+              id="modeDeliveryBtn"
+              class="py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A] shadow-2xs transition-all"
+            >🚚 Доставка</button>
+            <button
+              type="button"
+              onclick="setDeliveryMode('pickup')"
+              id="modePickupBtn"
+              class="py-2 rounded-lg text-xs font-bold text-slate-600 transition-all"
+            >🏪 Самовывоз</button>
+          </div>
+
+          <input
+            id="customerNameInput"
+            type="text"
+            placeholder="Ваше имя (например: Азиз)"
+            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]"
+          />
+          <input
+            id="customerPhoneInput"
+            type="tel"
+            placeholder="+998 (90) 123-45-67"
+            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]"
+          />
+          <input
+            id="customerCommentInput"
+            type="text"
+            placeholder="Адрес доставки или комментарий к заказу..."
+            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-xs rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]"
+          />
+        </div>
+
+        <div id="orderConfirmationBox" class="hidden bg-emerald-50/75 p-4 rounded-2xl border border-emerald-200 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-base">
+              ✓
+            </div>
+            <div>
+              <h4 id="confirmTitle" class="text-sm font-extrabold text-[#17202A]">Заявка сформирована!</h4>
+              <p id="confirmSub" class="text-xs text-slate-600">Артикулы готовы для ввода на ПК / отправки</p>
+            </div>
+          </div>
+          <pre id="confirmOrderText" class="bg-white p-3 rounded-xl font-mono-art text-[11px] text-slate-800 whitespace-pre-wrap border border-slate-200 max-h-48 overflow-y-auto"></pre>
+          <button
+            type="button"
+            onclick="copyOrderSummary()"
+            id="copyOrderBtn"
+            class="w-full py-2.5 rounded-xl bg-[#17202A] text-white text-xs font-bold hover:bg-slate-800 transition-colors"
+          >
+            📋 Скопировать текст заявки с артикулами
+          </button>
+        </div>
+      </div>
+
+      <div id="cartDrawerFooter" class="p-4 bg-white border-t border-slate-200/85 space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="drawerTotalLabel" class="text-[#5F6C7B] font-semibold">Ориентировочная сумма:</span>
+          <span id="drawerTotalSum" class="font-mono-art text-base font-extrabold text-[#B45309]">0 сум</span>
+        </div>
+        <button
+          type="button"
+          onclick="submitOrder()"
+          id="submitOrderBtn"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] active:scale-[0.99] text-white font-extrabold text-sm shadow-float transition-all"
+        >
+          Отправить заявку менеджеру
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="bg-[#17202A] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const u = tg.initDataUnsafe.user;
+        const full = [u.first_name, u.last_name].filter(Boolean).join(" ");
+        const nameEl = document.getElementById("customerNameInput");
+        if (nameEl && full) nameEl.value = full;
+      }
+    }
+
+    const I18N = {
+      ru: {
+        subtitle: "Инженерная сантехника • Каталог по артикулам",
+        heroBadge: "АРТИКУЛЫ 7013–7099 • СКЛАД",
+        heroTitle: "Пресс-фитинги, PP-R, латунь и тёплый пол",
+        heroSubtitle: "Быстрый поиск по артикулу для ввода в программу на ПК и расчёт тёплого пола.",
+        calcBtn: "Расчёт тёплого пола",
+        searchPlaceholder: "Артикул (7016, 7015, 7014, 7013), товар или диаметр...",
+        sectionHeading: "Каталог продукции",
+        itemsSuffix: "поз.",
+        pickBtn: "Выбрать",
+        addToCartBtn: "Добавить в корзину",
+        diamLabel: "1. Выберите диаметр / размер",
+        threadLabel: "2. Тип соединения / резьбы",
+        qtyLabel: "Количество",
+        subtotalHint: "Выберите или введите вручную",
+        bulkHint: "Быстро добавить:",
+        artPrefix: "Артикул:",
+        artHelper: "Код для набора на компьютере",
+        copyBtn: "Копировать",
+        copiedToast: "Скопирован артикул",
+        addedToast: "Добавлено",
+        cartTitle: "Корзина заказа",
+        cartSubEmpty: "Выберите товары из каталога",
+        drawerTitle: "Корзина и оформление",
+        clearBtn: "Очистить",
+        totalLabel: "Ориентировочная сумма:",
+        submitBtn: "Отправить заявку менеджеру",
+        emptyTitle: "Ничего не найдено",
+        emptyDesc: "Попробуйте другой артикул (например, 7016) или сбросьте фильтры",
+        resetBtn: "Сбросить фильтры",
+        confirmTitle: "Заявка сформирована!",
+        confirmSub: "Артикулы готовы для ввода на ПК / отправки",
+        copyOrderBtn: "📋 Скопировать текст заявки с артикулами",
+        phoneReq: "Введите номер телефона"
+      },
+      uz: {
+        subtitle: "Muhandislik santexnikasi • Artikullar katalogi",
+        heroBadge: "ARTIKULLAR 7013–7099 • OMBOR",
+        heroTitle: "Press-fitinglar, PP-R, latun va issiq pol",
+        heroSubtitle: "Kompyuter dasturiga kiritish uchun artikul bo‘yicha tez qidiruv va issiq pol hisobi.",
+        calcBtn: "Issiq pol hisobi",
+        searchPlaceholder: "Artikul (7016, 7015, 7014, 7013), mahsulot yoki diametr...",
+        sectionHeading: "Mahsulotlar katalogi",
+        itemsSuffix: "ta",
+        pickBtn: "Tanlash",
+        addToCartBtn: "Savatga qo‘shish",
+        diamLabel: "1. Diametr / o‘lchamni tanlang",
+        threadLabel: "2. Rezba / ulanish turi",
+        qtyLabel: "Miqdori",
+        subtotalHint: "Tanlang yoki qo‘lda kiriting",
+        bulkHint: "Tez qo‘shish:",
+        artPrefix: "Artikul:",
+        artHelper: "Kompyuterga kiritish kodi",
+        copyBtn: "Nusxalash",
+        copiedToast: "Artikul nusxalandi",
+        addedToast: "Qo‘shildi",
+        cartTitle: "Buyurtma savati",
+        cartSubEmpty: "Katalogdan mahsulot tanlang",
+        drawerTitle: "Savat va rasmiylashtirish",
+        clearBtn: "Tozalash",
+        totalLabel: "Taxminiy summa:",
+        submitBtn: "Menejerga buyurtma yuborish",
+        emptyTitle: "Hech narsa topilmadi",
+        emptyDesc: "Boshqa artikul (masalan, 7016) kiriting yoki filtrni tozalang",
+        resetBtn: "Filtrni tozalash",
+        confirmTitle: "Buyurtma tayyor!",
+        confirmSub: "Artikullar yuborish / kiritishga tayyor",
+        copyOrderBtn: "📋 Artikulli buyurtmani nusxalash",
+        phoneReq: "Telefon raqamini kiriting"
+      },
+      en: {
+        subtitle: "Plumbing & Heating • Article Catalog",
+        heroBadge: "ARTICLES 7013–7099 • IN STOCK",
+        heroTitle: "Press Fittings, PP-R, Brass & Underfloor",
+        heroSubtitle: "Fast article lookup for desktop entry and underfloor heating calculation.",
+        calcBtn: "Floor Calc",
+        searchPlaceholder: "Article (7016, 7015, 7014, 7013), item or size...",
+        sectionHeading: "Product Catalog",
+        itemsSuffix: "items",
+        pickBtn: "Select",
+        addToCartBtn: "Add to Cart",
+        diamLabel: "1. Select Diameter / Size",
+        threadLabel: "2. Thread / Connection Type",
+        qtyLabel: "Quantity",
+        subtotalHint: "Pick or type manually",
+        bulkHint: "Quick add:",
+        artPrefix: "Article:",
+        artHelper: "Code for desktop entry",
+        copyBtn: "Copy",
+        copiedToast: "Copied SKU",
+        addedToast: "Added",
+        cartTitle: "Order Cart",
+        cartSubEmpty: "Pick items from the catalog",
+        drawerTitle: "Cart & Checkout",
+        clearBtn: "Clear",
+        totalLabel: "Estimated total:",
+        submitBtn: "Send Order to Manager",
+        emptyTitle: "No matching items",
+        emptyDesc: "Try another code (e.g. 7016) or reset filters",
+        resetBtn: "Reset Filters",
+        confirmTitle: "Order Ready!",
+        confirmSub: "Article codes ready for entry / sending",
+        copyOrderBtn: "📋 Copy Order with Article Codes",
+        phoneReq: "Please enter a phone number"
+      }
+    };
+
+    const QUICK_FILTERS = [
+      { id: "all", ru: "Все", uz: "Barchasi", en: "All" },
+      { id: "stock", ru: "В наличии", uz: "Omborda bor", en: "In Stock" },
+      { id: "hit", ru: "Хиты", uz: "Xitlar", en: "Top Picks" },
+      { id: "sale", ru: "Выгодно", uz: "Chegirma", en: "Deals" }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", ru: "Все", uz: "Barchasi", en: "All" },
+      { id: "press", ru: "Пресс-фитинги", uz: "Press-fitinglar", en: "Press Fittings" },
+      { id: "ppr", ru: "PP-R трубы", uz: "PP-R quvurlar", en: "PP-R Pipes" },
+      { id: "brass", ru: "Латунь", uz: "Latun", en: "Brass" },
+      { id: "sewer", ru: "Канализация", uz: "Kanalizatsiya", en: "Drainage" },
+      { id: "floor", ru: "Тёплый пол", uz: "Issiq pol", en: "Floor Heating" }
+    ];
+
+    const PRODUCTS = [
+      {
+        sku: "7016", shape: "elbow90", cat: "press", tag: "hit", inStock: true, price: 24000, unit: "шт.",
+        ru: "Отвод пресс 90° ВР", uz: "Press burchak 90° IR", en: "Press Elbow 90° Female",
+        descRu: "Пресс-угольник 90° с внутренней резьбой", descUz: "Ichki rezbali 90° press burchak", descEn: "90° press elbow with female thread",
+        diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""],
+        threads: ["ВР (Female)", "С креплением"]
+      },
+      {
+        sku: "7015", shape: "straight", cat: "press", tag: "hit", inStock: true, price: 19000, unit: "шт.",
+        ru: "Адаптер пресс ВР", uz: "Press adapter IR", en: "Press Adapter Female",
+        descRu: "Прямой пресс-адаптер с внутренней резьбой", descUz: "Ichki rezbali to‘g‘ri press adapter", descEn: "Straight press adapter with female thread",
+        diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""],
+        threads: ["Никель", "Латунь"]
+      },
+      {
+        sku: "7014", shape: "straight", cat: "press", tag: "stock", inStock: true, price: 18500, unit: "шт.",
+        ru: "Адаптер пресс НР", uz: "Press adapter TR", en: "Press Adapter Male",
+        descRu: "Прямой пресс-адаптер с наружной резьбой", descUz: "Tashqi rezbali to‘g‘ri press adapter", descEn: "Straight press adapter with male thread",
+        diams: ["16×1/2\"", "20×1/2\"", "20×3/4\"", "26×3/4\""],
+        threads: ["Никель", "Латунь"]
+      },
+      {
+        sku: "7013", shape: "cap", cat: "press", tag: "stock", inStock: true, price: 12000, unit: "шт.",
+        ru: "Заглушка пресс", uz: "Press tiqin", en: "Press End Cap",
+        descRu: "Герметичная заглушка под пресс-инструмент", descUz: "Presslash uchun germetik tiqin", descEn: "Sealed end cap for press tool",
+        diams: ["16 мм", "20 мм", "26 мм", "32 мм"],
+        threads: ["Пресс-обжим"]
+      },
+      {
+        sku: "7017", shape: "straight", cat: "press", tag: "sale", inStock: true, price: 16000, unit: "шт.",
+        ru: "Муфта пресс прямая", uz: "Press to‘g‘ri mufta", en: "Press Straight Coupling",
+        descRu: "Соединительная муфта пресс-пресс", descUz: "Press-press birlashtiruvchi mufta", descEn: "Press-to-press straight coupling",
+        diams: ["16 мм", "20 мм", "26 мм", "32 мм"],
+        threads: ["Пресс-пресс"]
+      },
+      {
+        sku: "7018", shape: "tee", cat: "press", tag: "hit", inStock: true, price: 27000, unit: "шт.",
+        ru: "Тройник пресс равнопр.", uz: "Press teng troynik", en: "Press Equal Tee",
+        descRu: "Равнопроходной тройник пресс", descUz: "Teng o‘tuvchan press troynik", descEn: "Equal press tee fitting",
+        diams: ["16 мм", "20 мм", "26 мм", "32 мм"],
+        threads: ["Пресс 3×"]
+      },
+      {
+        sku: "7031", shape: "pipe", cat: "ppr", tag: "hit", inStock: true, price: 9500, unit: "м",
+        ru: "Труба PP-R армир.", uz: "PP-R armir quvur", en: "PP-R Reinforced Pipe",
+        descRu: "Полипропиленовая труба с армированием", descUz: "Armirlangan polipropilen quvur", descEn: "Reinforced polypropylene pipe",
+        diams: ["20 мм", "25 мм", "32 мм", "40 мм"],
+        threads: ["Стекловолокно", "PN20"]
+      },
+      {
+        sku: "7032", shape: "elbow90", cat: "ppr", tag: "stock", inStock: true, price: 3000, unit: "шт.",
+        ru: "Уголок PP-R 90°", uz: "PP-R burchak 90°", en: "PP-R Elbow 90°",
+        descRu: "Уголок 90° для раструбной сварки", descUz: "Payvandlash uchun 90° burchak", descEn: "90° fusion welding elbow",
+        diams: ["20 мм", "25 мм", "32 мм", "40 мм"],
+        threads: ["Под пайку"]
+      },
+      {
+        sku: "7034", shape: "tee", cat: "ppr", tag: "stock", inStock: true, price: 4200, unit: "шт.",
+        ru: "Тройник PP-R", uz: "PP-R troynik", en: "PP-R Tee",
+        descRu: "Тройник PP-R под сварку", descUz: "Payvandlash uchun PP-R troynik", descEn: "PP-R fusion welding tee",
+        diams: ["20 мм", "25 мм", "32 мм", "25×20×25"],
+        threads: ["Под пайку"]
+      },
+      {
+        sku: "7036", shape: "straight", cat: "ppr", tag: "hit", inStock: true, price: 19500, unit: "шт.",
+        ru: "Муфта комб. PP-R", uz: "PP-R rezbali mufta", en: "PP-R Threaded Socket",
+        descRu: "Комбинированная муфта с латунной резьбой", descUz: "Latun rezbali kombinatsiyalangan mufta", descEn: "PP-R socket with brass thread",
+        diams: ["20×1/2\"", "25×1/2\"", "25×3/4\"", "32×1\""],
+        threads: ["ВР (Female)", "НР (Male)"]
+      },
+      {
+        sku: "7041", shape: "valve", cat: "brass", tag: "hit", inStock: true, price: 42000, unit: "шт.",
+        ru: "Кран шаровой латунь", uz: "Latun sharli kran", en: "Brass Ball Valve",
+        descRu: "Полнопроходной латунный шаровой кран", descUz: "To‘liq o‘tuvchan latun kran", descEn: "Full-bore brass ball valve",
+        diams: ["1/2\"", "3/4\"", "1\"", "1 1/4\""],
+        threads: ["ВР-ВР", "ВР-НР"]
+      },
+      {
+        sku: "7042", shape: "filter", cat: "brass", tag: "stock", inStock: true, price: 36000, unit: "шт.",
+        ru: "Фильтр косой латунь", uz: "Latun qiya filtr", en: "Brass Y-Strainer",
+        descRu: "Сетчатый фильтр механической очистки", descUz: "Mexanik tozalash to‘r filtri", descEn: "Brass mesh strainer filter",
+        diams: ["1/2\"", "3/4\"", "1\""],
+        threads: ["ВР-ВР"]
+      },
+      {
+        sku: "7043", shape: "straight", cat: "brass", tag: "sale", inStock: true, price: 26000, unit: "шт.",
+        ru: "Американка латунь", uz: "Latun amerika", en: "Brass Union",
+        descRu: "Разъёмное соединение с накидной гайкой", descUz: "Gaykali ajraluvchi ulanma", descEn: "Brass union fitting",
+        diams: ["1/2\"", "3/4\"", "1\""],
+        threads: ["ВР-НР", "ВР-ВР"]
+      },
+      {
+        sku: "7044", shape: "straight", cat: "brass", tag: "stock", inStock: true, price: 11000, unit: "шт.",
+        ru: "Ниппель / футорка", uz: "Nippel / futorovka", en: "Brass Nipple / Bushing",
+        descRu: "Резьбовой переходник из латуни", descUz: "Latundan rezbali o‘tish qismi", descEn: "Threaded brass adapter",
+        diams: ["1/2\"", "3/4\"", "1\"", "3/4\"×1/2\""],
+        threads: ["НР-НР", "НР-ВР"]
+      },
+      {
+        sku: "7046", shape: "sewer", cat: "sewer", tag: "stock", inStock: true, price: 22000, unit: "шт.",
+        ru: "Труба канализации", uz: "Kanalizatsiya quvuri", en: "Drainage Pipe",
+        descRu: "Канализационная труба с раструбом", descUz: "Rastrubli kanalizatsiya quvuri", descEn: "Socketed drainage pipe",
+        diams: ["50 мм", "110 мм", "160 мм"],
+        threads: ["Внутр. (серая)", "Наруж. (рыжая)"]
+      },
+      {
+        sku: "7047", shape: "elbow90", cat: "sewer", tag: "sale", inStock: true, price: 7500, unit: "шт.",
+        ru: "Отвод / тройник кан.", uz: "Kan. burchak / troynik", en: "Drainage Bend / Tee",
+        descRu: "Фасонные части для канализации", descUz: "Kanalizatsiya fason qismlari", descEn: "Drainage fittings",
+        diams: ["50 мм", "110 мм", "110×50 мм"],
+        threads: ["45°", "90°", "Муфта"]
+      },
+      {
+        sku: "7051", shape: "manifold", cat: "floor", tag: "hit", inStock: true, price: 780000, unit: "компл.",
+        ru: "Коллектор тёплого пола", uz: "Issiq pol kollektori", en: "Floor Heating Manifold",
+        descRu: "Коллекторный блок с расходомерами", descUz: "Rasxodomerli kollektor bloki", descEn: "Manifold with flowmeters",
+        diams: ["3 выхода", "4 выхода", "6 выходов", "8 выходов"],
+        threads: ["1\" × 3/4\""]
+      },
+      {
+        sku: "7052", shape: "coil", cat: "floor", tag: "hit", inStock: true, price: 10500, unit: "м",
+        ru: "Труба тёплого пола", uz: "Issiq pol quvuri", en: "Underfloor Pipe",
+        descRu: "Труба для тёплого пола с барьером EVOH", descUz: "EVOH himoyali issiq pol quvuri", descEn: "EVOH barrier underfloor pipe",
+        diams: ["16×2.0 мм", "20×2.0 мм"],
+        threads: ["Бухта 100 м", "Бухта 200 м"]
+      }
+    ];
+
+    let state = {
+      lang: "ru",
+      cat: "all",
+      quick: "all",
+      favOnly: false,
+      search: "",
+      favorites: JSON.parse(localStorage.getItem("aqx_fav_v2") || "[]"),
+      cart: [],
+      modalProduct: null,
+      modalDiam: "",
+      modalThread: "",
+      modalQty: 1,
+      calcPitch: 15,
+      deliveryMode: "delivery"
+    };
+
+    function getCategoryName(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found[state.lang] : catId;
+    }
+
+    function getProductTitle(item) {
+      return item[state.lang] || item.ru;
+    }
+
+    function getProductDesc(item) {
+      if (state.lang === "uz") return item.descUz || item.descRu;
+      if (state.lang === "en") return item.descEn || item.descRu;
+      return item.descRu;
+    }
+
+    function renderStudioArtwork(item, sizeClass = "w-24 h-20") {
+      const shape = item.shape || "elbow90";
+      const metal = shape === "sewer" ? "#94A3B8" : shape === "coil" ? "#EF4444" : "#CBD5E1";
+      const metalStroke = shape === "sewer" ? "#64748B" : "#94A3B8";
+      const accent = shape === "sewer" ? "#EA580C" : shape === "coil" ? "#0A58CA" : "#D97706";
+
+      let bodySvg = "";
+      if (shape === "straight") {
+        bodySvg = `
+          <rect x="20" y="34" width="70" height="14" rx="4" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="18" y="31" width="14" height="20" rx="2.5" fill="${accent}"/>
+          <rect x="78" y="31" width="14" height="20" rx="2.5" fill="${accent}"/>
+        `;
+      } else if (shape === "cap") {
+        bodySvg = `
+          <rect x="34" y="24" width="42" height="34" rx="6" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="30" y="52" width="50" height="10" rx="3" fill="${accent}"/>
+          <line x1="42" y1="24" x2="42" y2="52" stroke="#64748B" stroke-width="2"/>
+          <line x1="68" y1="24" x2="68" y2="52" stroke="#64748B" stroke-width="2"/>
+        `;
+      } else if (shape === "tee") {
+        bodySvg = `
+          <rect x="20" y="22" width="70" height="14" rx="4" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="48" y="32" width="14" height="32" rx="4" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="18" y="20" width="12" height="18" rx="2" fill="${accent}"/>
+          <rect x="80" y="20" width="12" height="18" rx="2" fill="${accent}"/>
+          <rect x="46" y="54" width="18" height="11" rx="2" fill="${accent}"/>
+        `;
+      } else if (shape === "valve") {
+        bodySvg = `
+          <rect x="24" y="36" width="62" height="14" rx="3" fill="#D97706" stroke="#B45309" stroke-width="1.2"/>
+          <rect x="20" y="33" width="12" height="20" rx="2" fill="#F59E0B"/>
+          <rect x="78" y="33" width="12" height="20" rx="2" fill="#F59E0B"/>
+          <path d="M36 22H74L68 29H42L36 22Z" fill="#DC2626"/>
+        `;
+      } else if (shape === "filter") {
+        bodySvg = `
+          <rect x="20" y="26" width="70" height="13" rx="3" fill="#D97706" stroke="#B45309" stroke-width="1.2"/>
+          <path d="M56 39L72 62L62 67L46 44L56 39Z" fill="#F59E0B"/>
+          <circle cx="67" cy="65" r="5" fill="#B45309"/>
+        `;
+      } else if (shape === "pipe") {
+        bodySvg = `
+          <rect x="16" y="26" width="78" height="14" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+          <rect x="16" y="45" width="78" height="14" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="22" y1="33" x2="88" y2="33" stroke="#0A58CA" stroke-width="2.5"/>
+          <line x1="22" y1="52" x2="88" y2="52" stroke="#DC2626" stroke-width="2.5"/>
+        `;
+      } else if (shape === "manifold") {
+        bodySvg = `
+          <rect x="16" y="24" width="78" height="11" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="16" y="45" width="78" height="11" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="28" y="35" width="8" height="10" rx="1.5" fill="#0284C7"/>
+          <rect x="46" y="35" width="8" height="10" rx="1.5" fill="#0284C7"/>
+          <rect x="64" y="35" width="8" height="10" rx="1.5" fill="#0284C7"/>
+          <rect x="80" y="35" width="8" height="10" rx="1.5" fill="#D97706"/>
+        `;
+      } else if (shape === "coil") {
+        bodySvg = `
+          <ellipse cx="55" cy="43" rx="28" ry="18" stroke="#DC2626" stroke-width="7" fill="none"/>
+          <ellipse cx="55" cy="40" rx="22" ry="13" stroke="#FCA5A5" stroke-width="3" fill="none"/>
+        `;
+      } else if (shape === "sewer") {
+        bodySvg = `
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#94A3B8" stroke-width="14" stroke-linecap="round"/>
+          <rect x="23" y="52" width="18" height="12" rx="3" fill="#64748B"/>
+          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#EA580C"/>
+        `;
+      } else {
+        bodySvg = `
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#CBD5E1" stroke-width="13" stroke-linecap="round"/>
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+          <rect x="24" y="54" width="16" height="12" rx="2.5" fill="#D97706"/>
+          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#D97706"/>
+        `;
+      }
+
+      return `
+        <svg class="${sizeClass} drop-shadow-[0_6px_8px_rgba(15,23,42,0.18)]" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="55" cy="76" rx="32" ry="4.5" fill="rgba(15,23,42,0.14)"/>
+          ${bodySvg}
+          <rect x="37" y="33" width="36" height="15" rx="6" fill="#0A58CA" stroke="#FFFFFF" stroke-width="1.4"/>
+          <text x="55" y="44" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800">${item.sku}</text>
+        </svg>
+      `;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast");
+      const txt = document.getElementById("toastText");
+      txt.textContent = msg;
+      box.classList.remove("opacity-0");
+      box.classList.add("opacity-100");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.remove("opacity-100");
+        box.classList.add("opacity-0");
+      }, 1600);
+    }
+
+    function copyTextSafe(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const isActive = btn.id === `lang-${lang}`;
+        btn.className = isActive
+          ? "lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold bg-white text-[#0A58CA] shadow-2xs transition-all"
+          : "lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold text-slate-500 hover:text-slate-800 transition-all";
+      });
+      applyTranslations();
+      renderQuickFilters();
+      renderCategories();
+      renderProducts();
+      renderCartBar();
+    }
+
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.getElementById("headerSubtitle").textContent = t.subtitle;
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("calcBtnLabel").textContent = t.calcBtn;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("sectionHeading").textContent = t.sectionHeading;
+      document.getElementById("emptyTitle").textContent = t.emptyTitle;
+      document.getElementById("emptyDesc").textContent = t.emptyDesc;
+      document.getElementById("resetFiltersBtn").textContent = t.resetBtn;
+      document.getElementById("clearCartBtn").textContent = t.clearBtn;
+      document.getElementById("drawerTotalLabel").textContent = t.totalLabel;
+      document.getElementById("submitOrderBtn").textContent = t.submitBtn;
+      document.getElementById("confirmTitle").textContent = t.confirmTitle;
+      document.getElementById("confirmSub").textContent = t.confirmSub;
+      document.getElementById("copyOrderBtn").textContent = t.copyOrderBtn;
+    }
+
+    function renderQuickFilters() {
+      const bar = document.getElementById("quickFilterBar");
+      bar.innerHTML = QUICK_FILTERS.map(f => {
+        const active = state.quick === f.id;
+        const cls = active
+          ? "bg-[#17202A] text-white border-[#17202A]"
+          : "bg-white text-[#5F6C7B] border-slate-200/90 hover:border-slate-300";
+        return `<button type="button" onclick="setQuickFilter('${f.id}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border transition-all ${cls}">${f[state.lang]}</button>`;
+      }).join("");
+    }
+
+    function setQuickFilter(id) {
+      state.quick = id;
+      renderQuickFilters();
+      renderProducts();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(c => {
+        const count = c.id === "all"
+          ? PRODUCTS.length
+          : PRODUCTS.filter(p => p.cat === c.id).length;
+        const active = state.cat === c.id && !state.favOnly;
+        const cls = active
+          ? "bg-[#0A58CA] text-white border-[#0A58CA] shadow-2xs"
+          : "bg-white text-[#17202A] border-slate-200/90 hover:border-blue-300";
+        return `
+          <button type="button" onclick="setCategory('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11.5px] font-bold border flex items-center gap-1.5 transition-all ${cls}">
+            <span>${c[state.lang]}</span>
+            <span class="font-mono-art text-[10px] opacity-80">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategory(catId) {
+      state.favOnly = false;
+      state.cat = catId;
+      updateFavHeaderVisual();
+      renderCategories();
+      renderProducts();
+    }
+
+    function toggleFavoritesFilter() {
+      state.favOnly = !state.favOnly;
+      updateFavHeaderVisual();
+      renderCategories();
+      renderProducts();
+    }
+
+    function updateFavHeaderVisual() {
+      const btn = document.getElementById("favHeaderBtn");
+      const icon = document.getElementById("favHeaderIcon");
+      const dot = document.getElementById("favCountDot");
+      const n = state.favorites.length;
+      dot.textContent = n;
+      dot.classList.toggle("hidden", n === 0);
+      if (state.favOnly) {
+        btn.className = "w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 transition-colors relative";
+        icon.setAttribute("fill", "currentColor");
+      } else {
+        btn.className = "w-8 h-8 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 transition-colors relative";
+        icon.setAttribute("fill", "none");
+      }
+    }
+
+    function toggleFavoriteItem(sku, ev) {
+      if (ev) ev.stopPropagation();
+      const idx = state.favorites.indexOf(sku);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(sku);
+      localStorage.setItem("aqx_fav_v2", JSON.stringify(state.favorites));
+      updateFavHeaderVisual();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.search = val;
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", val.trim().length === 0);
+      renderProducts();
+    }
+
+    function clearSearch() {
+      state.search = "";
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.cat = "all";
+      state.quick = "all";
+      state.favOnly = false;
+      clearSearch();
+      updateFavHeaderVisual();
+      renderQuickFilters();
+      renderCategories();
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      return PRODUCTS.filter(p => {
+        if (state.favOnly && !state.favorites.includes(p.sku)) return false;
+        if (!state.favOnly && state.cat !== "all" && p.cat !== state.cat) return false;
+        if (state.quick === "stock" && !p.inStock) return false;
+        if (state.quick === "hit" && p.tag !== "hit") return false;
+        if (state.quick === "sale" && p.tag !== "sale") return false;
+        if (!q) return true;
+        const hay = `${p.sku} ${p.ru} ${p.uz} ${p.en} ${p.diams.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderProducts() {
+      const t = I18N[state.lang];
+      const list = getFilteredProducts();
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+      document.getElementById("itemsCounter").textContent = `${list.length} ${t.itemsSuffix}`;
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(item => {
+        const isFav = state.favorites.includes(item.sku);
+        const title = getProductTitle(item);
+        return `
+          <article class="bg-white rounded-2xl p-2.5 border border-slate-200/85 shadow-card flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+            <div>
+              <div onclick="openProductModal('${item.sku}')" class="relative h-28 rounded-xl hardware-studio-box flex items-center justify-center cursor-pointer overflow-hidden">
+                ${renderStudioArtwork(item, "w-24 h-20")}
+                <button
+                  type="button"
+                  onclick="toggleFavoriteItem('${item.sku}', event)"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full ${isFav ? "bg-rose-600 text-white shadow-xs" : "bg-white/90 text-slate-400 hover:text-rose-600 border border-slate-200/80"} flex items-center justify-center text-xs transition-colors"
+                  aria-label="Favorite"
+                >♥</button>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between gap-1">
+                <button
+                  type="button"
+                  onclick="copyTextSafe('${item.sku}', '${t.copiedToast}: ${item.sku}'); event.stopPropagation();"
+                  class="font-mono-art text-[11px] font-extrabold text-[#0A58CA] bg-blue-50/90 hover:bg-blue-100 border border-blue-200/80 px-2 py-0.5 rounded-md transition-colors"
+                >Арт. ${item.sku}</button>
+                <span class="font-mono-art text-[11px] font-extrabold text-[#B45309]">${item.price.toLocaleString("ru-RU")}</span>
+              </div>
+
+              <h3 onclick="openProductModal('${item.sku}')" class="mt-1.5 text-[12.5px] font-extrabold text-[#17202A] leading-snug line-clamp-2 cursor-pointer">
+                ${title}
+              </h3>
+              <p class="text-[10px] font-mono-art text-slate-400 truncate mt-0.5">${item.diams.slice(0, 3).join(" · ")}</p>
+            </div>
+
+            <button
+              type="button"
+              onclick="openProductModal('${item.sku}')"
+              class="mt-2.5 w-full py-2 rounded-xl bg-[#17202A] hover:bg-[#0A58CA] text-white text-[11.5px] font-bold transition-colors"
+            >${t.pickBtn}</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(sku) {
+      const item = PRODUCTS.find(p => p.sku === sku);
+      if (!item) return;
+      const t = I18N[state.lang];
+
+      state.modalProduct = item;
+      state.modalDiam = item.diams[0];
+      state.modalThread = item.threads[0];
+      state.modalQty = 1;
+
+      document.getElementById("modalCategoryBadge").textContent = getCategoryName(item.cat);
+      document.getElementById("modalArtPrefix").textContent = t.artPrefix;
+      document.getElementById("modalActiveArt").textContent = item.sku;
+      document.getElementById("modalProductName").textContent = getProductTitle(item);
+      document.getElementById("modalProductDesc").textContent = getProductDesc(item);
+      document.getElementById("modalBasePrice").textContent = `${item.price.toLocaleString("ru-RU")} сум`;
+      document.getElementById("modalUnitLabel").textContent = `/ ${item.unit}`;
+      document.getElementById("modalQtyUnit").textContent = item.unit;
+      document.getElementById("modalArtHelperLabel").textContent = t.artHelper;
+      document.getElementById("modalCopyArtText").textContent = t.copyBtn;
+      document.getElementById("labelDiameter").textContent = t.diamLabel;
+      document.getElementById("labelThread").textContent = t.threadLabel;
+      document.getElementById("labelQuantity").textContent = t.qtyLabel;
+      document.getElementById("modalSubtotalHint").textContent = t.subtotalHint;
+      document.getElementById("bulkHintLabel").textContent = t.bulkHint;
+      document.getElementById("addToCartBtnText").textContent = t.addToCartBtn;
+      document.getElementById("modalSvgBox").innerHTML = renderStudioArtwork(item, "w-20 h-16");
+      document.getElementById("modalQtyInput").value = 1;
+
+      refreshModalSelectors();
+      document.getElementById("productModal").classList.remove("hidden");
+      document.getElementById("productModal").classList.add("flex");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+      document.getElementById("productModal").classList.remove("flex");
+    }
+
+    function refreshModalSelectors() {
+      const item = state.modalProduct;
+      if (!item) return;
+
+      document.getElementById("selectedDiameterHint").textContent = state.modalDiam;
+      document.getElementById("modalArtFullLine").textContent = `${item.sku} • ${state.modalDiam} • ${state.modalThread}`;
+
+      document.getElementById("diameterOptions").innerHTML = item.diams.map(d => {
+        const active = d === state.modalDiam;
+        const cls = active
+          ? "bg-[#0A58CA] text-white border-[#0A58CA] shadow-2xs"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300";
+        return `<button type="button" onclick="selectModalDiam('${d.replace(/'/g, "\\'")}')" class="font-mono-art px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${cls}">${d}</button>`;
+      }).join("");
+
+      document.getElementById("threadOptions").innerHTML = item.threads.map(th => {
+        const active = th === state.modalThread;
+        const cls = active
+          ? "bg-[#0A58CA] text-white border-[#0A58CA] shadow-2xs"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300";
+        return `<button type="button" onclick="selectModalThread('${th.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${cls}">${th}</button>`;
+      }).join("");
+
+      const sum = item.price * state.modalQty;
+      document.getElementById("modalTotalBtnPrice").textContent = `${sum.toLocaleString("ru-RU")} сум`;
+    }
+
+    function selectModalDiam(d) {
+      state.modalDiam = d;
+      refreshModalSelectors();
+    }
+
+    function selectModalThread(th) {
+      state.modalThread = th;
+      refreshModalSelectors();
+    }
+
+    function stepModalQty(delta) {
+      state.modalQty = Math.max(1, state.modalQty + delta);
+      document.getElementById("modalQtyInput").value = state.modalQty;
+      refreshModalSelectors();
+    }
+
+    function onModalQtyInput(val) {
+      const n = parseInt(val, 10);
+      state.modalQty = Number.isFinite(n) && n >= 1 ? n : 1;
+      refreshModalSelectors();
+    }
+
+    function addBulkQty(add) {
+      state.modalQty = Math.max(1, state.modalQty + add);
+      document.getElementById("modalQtyInput").value = state.modalQty;
+      refreshModalSelectors();
+    }
+
+    function copyCurrentModalArt() {
+      const item = state.modalProduct;
+      if (!item) return;
+      const line = `${item.sku} (${state.modalDiam}, ${state.modalThread})`;
+      copyTextSafe(line, `${I18N[state.lang].copiedToast}: ${line}`);
+    }
+
+    function addConfiguredItemToCart() {
+      const item = state.modalProduct;
+      if (!item) return;
+      state.cart.push({
+        sku: item.sku,
+        title: getProductTitle(item),
+        variant: `${state.modalDiam}, ${state.modalThread}`,
+        qty: state.modalQty,
+        unit: item.unit,
+        price: item.price
+      });
+      closeProductModal();
+      renderCartBar();
+      showToast(`${I18N[state.lang].addedToast}: Арт. ${item.sku} (${state.modalQty} ${item.unit})`);
+    }
+
+    function openCalculatorModal() {
+      recalculateWarmFloor();
+      document.getElementById("calculatorModal").classList.remove("hidden");
+      document.getElementById("calculatorModal").classList.add("flex");
+    }
+
+    function closeCalculatorModal() {
+      document.getElementById("calculatorModal").classList.add("hidden");
+      document.getElementById("calculatorModal").classList.remove("flex");
+    }
+
+    function setCalcPitch(pitch) {
+      state.calcPitch = pitch;
+      const b15 = document.getElementById("pitchBtn15");
+      const b20 = document.getElementById("pitchBtn20");
+      if (pitch === 15) {
+        b15.className = "p-3 rounded-xl border-2 border-[#0A58CA] bg-blue-50/70 text-left transition-all";
+        b20.className = "p-3 rounded-xl border border-slate-200 bg-white text-left transition-all";
+      } else {
+        b20.className = "p-3 rounded-xl border-2 border-[#0A58CA] bg-blue-50/70 text-left transition-all";
+        b15.className = "p-3 rounded-xl border border-slate-200 bg-white text-left transition-all";
+      }
+      recalculateWarmFloor();
+    }
+
+    function computeFloorKit() {
+      const area = parseInt(document.getElementById("calcAreaSlider").value, 10) || 40;
+      const perSqM = state.calcPitch === 15 ? 6.7 : 5.0;
+      const pipeMeters = Math.ceil((area * perSqM * 1.1) / 5) * 5;
+      const loops = Math.max(2, Math.ceil(area / 14));
+      const ports = loops <= 3 ? 3 : loops <= 4 ? 4 : loops <= 6 ? 6 : 8;
+      const cones = ports * 2;
+      const total = pipeMeters * 10500 + 780000 + cones * 9000;
+      return { area, pipeMeters, ports, cones, total };
+    }
+
+    function recalculateWarmFloor() {
+      const k = computeFloorKit();
+      document.getElementById("calcAreaDisplay").textContent = `${k.area} м²`;
+      document.getElementById("calcResPipe").textContent = `${k.pipeMeters} м`;
+      document.getElementById("calcResManifold").textContent = `${k.ports} выходов`;
+      document.getElementById("calcResCones").textContent = `${k.cones} шт.`;
+      document.getElementById("calcKitTotalPrice").textContent = `${k.total.toLocaleString("ru-RU")} сум`;
+    }
+
+    function addCalculatedKitToCart() {
+      const k = computeFloorKit();
+      state.cart.push(
+        { sku: "7052", title: "Труба тёплого пола PEX-a EVOH", variant: `16×2.0 мм (${k.area} м², шаг ${state.calcPitch} см)`, qty: k.pipeMeters, unit: "м", price: 10500 },
+        { sku: "7051", title: "Коллектор тёплого пола", variant: `${k.ports} выходов`, qty: 1, unit: "компл.", price: 780000 },
+        { sku: "7054", title: "Евроконус 16×3/4\"", variant: "Латунь", qty: k.cones, unit: "шт.", price: 9000 }
+      );
+      closeCalculatorModal();
+      renderCartBar();
+      showToast(`${I18N[state.lang].addedToast}: комплект (${k.area} м²)`);
+    }
+
+    function getCartTotal() {
+      return state.cart.reduce((acc, it) => acc + it.price * it.qty, 0);
+    }
+
+    function renderCartBar() {
+      const t = I18N[state.lang];
+      const count = state.cart.length;
+      const total = getCartTotal();
+      document.getElementById("cartCountBadge").textContent = count;
+      document.getElementById("cartBarTotal").textContent = `${total.toLocaleString("ru-RU")} сум`;
+      if (count === 0) {
+        document.getElementById("cartBarTitle").textContent = t.cartTitle;
+        document.getElementById("cartBarSub").textContent = t.cartSubEmpty;
+      } else {
+        document.getElementById("cartBarTitle").textContent = `${t.cartTitle} (${count})`;
+        document.getElementById("cartBarSub").textContent = state.cart.map(i => `№${i.sku}×${i.qty}`).join(" • ");
+      }
+    }
+
+    function openCartDrawer() {
+      document.getElementById("orderConfirmationBox").classList.add("hidden");
+      document.getElementById("checkoutFormSection").classList.remove("hidden");
+      document.getElementById("cartDrawerFooter").classList.remove("hidden");
+      renderCartItems();
+      document.getElementById("cartDrawer").classList.remove("hidden");
+      document.getElementById("cartDrawer").classList.add("flex");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartDrawer").classList.add("hidden");
+      document.getElementById("cartDrawer").classList.remove("flex");
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cartItemsContainer");
+      const total = getCartTotal();
+      document.getElementById("drawerTotalSum").textContent = `${total.toLocaleString("ru-RU")} сум`;
+
+      if (!state.cart.length) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 font-semibold">${I18N[state.lang].cartSubEmpty}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((it, idx) => `
+        <div class="bg-slate-50 border border-slate-200/85 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono-art text-[11px] font-extrabold text-[#0A58CA] bg-blue-50 border border-blue-200/70 px-1.5 py-0.5 rounded-md">Арт. ${it.sku}</span>
+              <span class="text-xs font-extrabold text-[#17202A] truncate">${it.title}</span>
+            </div>
+            <div class="text-[11px] text-[#5F6C7B] mt-1">${it.variant}</div>
+            <div class="font-mono-art text-xs font-bold text-slate-800 mt-1">
+              ${it.qty} ${it.unit} × ${it.price.toLocaleString("ru-RU")} = ${(it.qty * it.price).toLocaleString("ru-RU")} сум
+            </div>
+          </div>
+          <button type="button" onclick="removeCartItem(${idx})" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold shrink-0">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      renderCartItems();
+      renderCartBar();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      renderCartItems();
+      renderCartBar();
+    }
+
+    function copyAllCartArts() {
+      if (!state.cart.length) return;
+      const lines = state.cart.map(it => `${it.sku} — ${it.variant} — ${it.qty} ${it.unit}`);
+      copyTextSafe(lines.join("\n"), I18N[state.lang].copiedToast);
+    }
+
+    function setDeliveryMode(mode) {
+      state.deliveryMode = mode;
+      const dBtn = document.getElementById("modeDeliveryBtn");
+      const pBtn = document.getElementById("modePickupBtn");
+      if (mode === "delivery") {
+        dBtn.className = "py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A] shadow-2xs transition-all";
+        pBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-600 transition-all";
+      } else {
+        pBtn.className = "py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A] shadow-2xs transition-all";
+        dBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-600 transition-all";
+      }
+    }
+
+    function buildSummaryText(name, phone, comment, total) {
+      const lines = [
+        "AQUAMAX — ЗАЯВКА",
+        name ? `Клиент: ${name}` : null,
+        `Телефон: ${phone}`,
+        `Получение: ${state.deliveryMode === "delivery" ? "Доставка" : "Самовывоз"}`,
+        comment ? `Комментарий: ${comment}` : null,
+        "---",
+        ...state.cart.map((it, i) => `${i + 1}. [Арт. ${it.sku}] ${it.title} (${it.variant}) — ${it.qty} ${it.unit}`),
+        "---",
+        `Итого: ${total.toLocaleString("ru-RU")} сум`
+      ].filter(Boolean);
+      return lines.join("\n");
+    }
+
+    function submitOrder() {
+      if (!state.cart.length) return;
+      const phone = document.getElementById("customerPhoneInput").value.trim();
+      if (!phone) {
+        showToast(I18N[state.lang].phoneReq);
+        document.getElementById("customerPhoneInput").focus();
+        return;
+      }
+      const name = document.getElementById("customerNameInput").value.trim();
+      const comment = document.getElementById("customerCommentInput").value.trim();
+      const total = getCartTotal();
+      const summary = buildSummaryText(name, phone, comment, total);
+
+      const payload = {
+        brand: "Aquamax",
+        lang: state.lang,
+        customer_name: name,
+        phone,
+        delivery: state.deliveryMode === "delivery" ? "Доставка" : "Самовывоз",
+        comment,
+        total_sum: total,
+        total_formatted: `${total.toLocaleString("ru-RU")} сум`,
+        items: state.cart
+      };
+
+      if (tg && typeof tg.sendData === "function") {
+        tg.sendData(JSON.stringify(payload));
+        return;
+      }
+
+      document.getElementById("checkoutFormSection").classList.add("hidden");
+      document.getElementById("cartDrawerFooter").classList.add("hidden");
+      document.getElementById("confirmOrderText").textContent = summary;
+      document.getElementById("orderConfirmationBox").classList.remove("hidden");
+      state.cart = [];
+      renderCartBar();
+    }
+
+    function copyOrderSummary() {
+      const txt = document.getElementById("confirmOrderText").textContent;
+      copyTextSafe(txt, I18N[state.lang].copiedToast);
+    }
+
+    setLanguage("ru");
+    updateFavHeaderVisual();
+    renderQuickFilters();
+    renderCategories();
+    renderProducts();
+    renderCartBar();
+  </script>
+</body>
+</html>
