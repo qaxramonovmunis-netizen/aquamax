@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -19,17 +20,17 @@
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            surface: '#F2F5F9',
+            surface: '#F6F7F9',
             card: '#FFFFFF',
-            ink: '#17202A',
-            muted: '#5F6C7B',
-            cobalt: '#0A58CA',
-            cobaltDark: '#084298',
-            brass: '#B45309',
+            ink: '#1E242B',
+            muted: '#64748B',
+            cobalt: '#0B63CE',
+            cobaltDark: '#084BA0',
+            brass: '#C97A16',
           },
           boxShadow: {
-            card: '0 2px 8px -2px rgba(23, 32, 42, 0.05), 0 1px 2px rgba(23, 32, 42, 0.04)',
-            float: '0 14px 28px -6px rgba(10, 88, 202, 0.36)',
+            card: '0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.06)',
+            float: '0 14px 30px -6px rgba(11, 99, 206, 0.34)',
           },
         },
       },
@@ -43,8 +44,8 @@
     }
 
     body {
-      background-color: #E2E8F0;
-      color: #17202A;
+      background-color: #E7EBF0;
+      color: #1E242B;
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       margin: 0;
       padding: 0;
@@ -65,41 +66,38 @@
     }
 
     .hardware-studio-box {
-      background:
-        radial-gradient(circle at 50% 30%, #FFFFFF 0%, #EEF2F7 62%, #E2E8F0 100%);
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: radial-gradient(circle at 50% 34%, #646A73 0%, #3A3F47 52%, #1D2127 100%);
     }
 
     .hardware-studio-modal {
-      background:
-        radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E8EEF5 70%, #DCE4EE 100%);
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: radial-gradient(circle at 50% 35%, #5C626B 0%, #343941 55%, #1A1E24 100%);
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-[#E2E8F0]">
+<body class="min-h-screen flex justify-center bg-[#E7EBF0]">
 
-  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-[#F2F5F9] relative flex flex-col shadow-2xl border-x border-slate-200/90 pb-28">
+  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-[#F6F7F9] relative flex flex-col shadow-2xl border-x border-slate-200/90 pb-28">
 
     <!-- 1. TOP HEADER -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/85 px-4 py-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <!-- Aquamax Brand Emblem -->
-          <div class="h-10 px-2.5 rounded-2xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/90 flex flex-col items-center justify-center shadow-2xs shrink-0">
-            <svg class="w-7 h-3.5" viewBox="0 0 80 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="h-10 px-2 rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center shadow-2xs shrink-0">
+            <svg class="w-7 h-3.5" viewBox="0 0 80 34" fill="none" xmlns="http://www.w3.org/2000/df
+            " ">
               <path d="M6 13L54 3L51 11L64 11L6 13Z" fill="#DC2626"/>
-              <path d="M74 20L26 30L29 22L16 22L74 20Z" fill="#0A58CA"/>
+              <path d="M74 20L26 30L29 22L16 22L74 20Z" fill="#2563EB"/>
             </svg>
-            <span class="font-extrabold text-[7.5px] tracking-wider text-[#17202A] leading-none mt-0.5">AQUAMAX</span>
+            <span class="font-extrabold text-[7.5px] tracking-tight text-[#1E242B] leading-none mt-0.5">AQUAMAX</span>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-[16px] tracking-tight text-[#17202A] leading-none">AQUAMAX</span>
-              <span class="font-mono-art px-1.5 py-0.5 rounded-md bg-blue-50 text-[#0A58CA] border border-blue-200/70 text-[9.5px] font-bold">@aquamax_7_bot</span>
+              <span class="font-extrabold text-[16px] tracking-tight text-[#1E242B] leading-none">AQUAMAX</span>
+              <span class="font-mono-art px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[9.5px] font-bold">@aquamax_7_bot</span>
             </div>
-            <span id="headerSubtitle" class="text-[11px] font-medium text-[#5F6C7B] block truncate mt-0.5">
-              Инженерная сантехника • Каталог по артикулам
+            <span id="headerSubtitle" class="text-[11px] font-medium text-slate-500 block truncate mt-0.5">
+              Инженерная сантехника • Каталог по артикулам;
             </span>
           </div>
         </div>
@@ -109,7 +107,7 @@
             type="button"
             onclick="toggleFavoritesFilter()"
             id="favHeaderBtn"
-            class="w-8 h-8 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 transition-colors relative"
+            class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 transition-colors relative"
             aria-label="Favorites"
           >
             <svg id="favHeaderIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -129,16 +127,16 @@
 
     <!-- 2. HERO BANNER + CALCULATOR LAUNCHER -->
     <section class="px-4 pt-3.5 pb-1">
-      <div class="bg-gradient-to-br from-white via-white to-blue-50/40 rounded-2xl p-4 border border-slate-200/85 shadow-card flex items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card flex items-center justify-between gap-3">
         <div class="flex-1 min-w-0">
-          <div class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#B45309] mb-1.5">
+          <div class="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#0B63CE] mb-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             <span id="heroBadge">АРТИКУЛЫ 7013–7099 • СКЛАД</span>
           </div>
-          <h1 id="heroTitle" class="text-[16px] leading-snug font-extrabold tracking-tight text-[#17202A]">
+          <h1 id="heroTitle" class="text-[16px] leading-snug font-extrabold tracking-tight text-[#1E242B]">
             Пресс-фитинги, PP-R, латунь и тёплый пол
           </h1>
-          <p id="heroSubtitle" class="text-[11px] text-[#5F6C7B] font-medium mt-1 leading-snug">
+          <p id="heroSubtitle" class="text-[11px] text-slate-500 font-medium mt-1 leading-snug">
             Быстрый поиск по артикулу для ввода в программу на ПК и расчёт тёплого пола.
           </p>
         </div>
@@ -146,7 +144,7 @@
         <button
           type="button"
           onclick="openCalculatorModal()"
-          class="shrink-0 bg-gradient-to-b from-[#0D6EFD] to-[#0A58CA] hover:from-[#0A58CA] hover:to-[#084298] active:scale-95 transition-all text-white rounded-2xl px-3 py-3 flex flex-col items-center justify-center text-center w-[98px] shadow-md shadow-blue-700/20"
+          class="shrink-0 bg-[#0B63CE] hover:bg-[#084BA0] active:scale-95 transition-all text-white rounded-2xl px-3 py-3 flex flex-col items-center justify-center text-center w-[96px] shadow-sm"
         >
           <svg class="w-5 h-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="4" y="2" width="16" height="20" rx="2"/>
@@ -165,7 +163,7 @@
     </section>
 
     <!-- 3. SEARCH, QUICK FILTERS & CATEGORIES -->
-    <section class="sticky top-[64px] z-20 bg-[#F2F5F9]/95 backdrop-blur-md pt-2.5 pb-2 border-b border-slate-200/80">
+    <section class="sticky top-[64px] z-20 bg-[#F6F7F9]/95 backdrop-blur-md pt-2.5 pb-2 border-b border-slate-200/80">
       <div class="px-4">
         <div class="relative flex items-center">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -177,7 +175,7 @@
             type="text"
             oninput="handleSearch(this.value)"
             placeholder="Артикул (7016, 7015, 7014, 7013), товар или диаметр..."
-            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-[12.5px] font-medium rounded-xl pl-10 pr-9 py-2.5 border border-slate-200/90 shadow-2xs focus:outline-none focus:border-[#0A58CA] focus:ring-2 focus:ring-blue-600/15 transition-all"
+            class="w-full bg-white text-[#1E242B] placeholder-slate-400 text-[12.5px] font-medium rounded-xl pl-10 pr-9 py-2.5 border border-slate-200/90 focus:outline-none focus:border-[#0B63CE] focus:ring-2 focus:ring-blue-600/15 transition-all"
           />
           <button
             id="clearSearchBtn"
@@ -196,8 +194,8 @@
     <!-- 4. PRODUCT GRID -->
     <main class="px-4 pt-3 flex-1">
       <div class="flex items-center justify-between mb-2.5">
-        <h2 id="sectionHeading" class="text-[14px] font-extrabold text-[#17202A] tracking-tight">Каталог продукции</h2>
-        <span id="itemsCounter" class="font-mono-art text-[11px] font-semibold text-[#5F6C7B] bg-white px-2.5 py-0.5 rounded-full border border-slate-200/90">0 поз.</span>
+        <h2 id="sectionHeading" class="text-[14px] font-extrabold text-[#1E242B] tracking-tight">Каталог продукции</h2>
+        <span id="itemsCounter" class="font-mono-art text-[11px] font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-200/90">0 поз.</span>
       </div>
 
       <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
@@ -208,23 +206,23 @@
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
         </div>
-        <p id="emptyTitle" class="text-sm font-extrabold text-[#17202A]">Ничего не найдено</p>
-        <p id="emptyDesc" class="text-xs text-[#5F6C7B] mt-1">Попробуйте другой артикул (например, 7016) или сбросьте фильтры</p>
-        <button type="button" onclick="resetFilters()" id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-[#0A58CA] text-white text-xs font-bold">
+        <p id="emptyTitle" class="text-sm font-extrabold text-[#1E242B]">Ничего не найдено</p>
+        <p id="emptyDesc" class="text-xs text-slate-500 mt-1">Попробуйте другой артикул (например, 7016) или сбросьте фильтры</p>
+        <button type="button" onclick="resetFilters()" id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-[#0B63CE] text-white text-xs font-bold">
           Сбросить фильтры
         </button>
       </div>
     </main>
 
     <!-- 5. FLOATING CART BAR -->
-    <div id="floatingCartBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#F2F5F9] via-[#F2F5F9]/95 to-transparent pointer-events-none">
+    <div id="floatingCartBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#F6F7F9] via-[#F6F7F9]/95 to-transparent pointer-events-none">
       <button
         type="button"
         onclick="openCartDrawer()"
-        class="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-[#0A58CA] to-[#084298] hover:brightness-105 active:scale-[0.99] transition-all px-4 py-3.5 flex items-center justify-between shadow-float text-white"
+        class="pointer-events-auto w-full rounded-2xl bg-[#0B63CE] hover:bg-[#084BA0] active:scale-[0.99] transition-all px-4 py-3.5 flex items-center justify-between shadow-float text-white"
       >
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-xl bg-white/15 border border-white/15 flex items-center justify-center font-mono-art font-extrabold text-sm" id="cartCountBadge">
+          <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center font-mono-art font-extrabold text-sm" id="cartCountBadge">
             0
           </div>
           <div class="text-left">
@@ -250,7 +248,7 @@
     <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-4 pt-3.5 pb-2.5 border-b border-slate-100">
         <div class="flex items-center gap-2 min-w-0">
-          <span id="modalCategoryBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-[#0A58CA] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full truncate">
+          <span id="modalCategoryBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-[#0B63CE] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full truncate">
             Категория
           </span>
           <span id="modalStockBadge" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full shrink-0">
@@ -263,21 +261,21 @@
       </div>
 
       <div class="p-4 overflow-y-auto space-y-4">
-        <div class="flex gap-3.5 items-center bg-slate-50/90 p-3 rounded-2xl border border-slate-200/85">
-          <div id="modalSvgBox" class="w-24 h-24 rounded-2xl hardware-studio-modal flex items-center justify-center shrink-0 p-2"></div>
+        <div class="flex gap-3.5 items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/85">
+          <div id="modalSvgBox" class="w-24 h-24 rounded-2xl hardware-studio-modal flex items-center justify-center shrink-0 p-2 shadow-inner"></div>
           <div class="min-w-0 flex-1">
             <div class="inline-flex items-center gap-1 rounded-md overflow-hidden border border-slate-300/90 mb-1">
-              <span id="modalArtPrefix" class="bg-[#0A58CA] text-white text-[10px] font-bold px-1.5 py-0.5">Артикул:</span>
-              <span id="modalActiveArt" class="font-mono-art bg-white text-[#17202A] text-[11px] font-extrabold px-1.5 py-0.5">7016</span>
+              <span id="modalArtPrefix" class="bg-[#0B63CE] text-white text-[10px] font-bold px-1.5 py-0.5">Артикул:</span>
+              <span id="modalActiveArt" class="font-mono-art bg-white text-[#1E242B] text-[11px] font-extrabold px-1.5 py-0.5">7016</span>
             </div>
-            <h3 id="modalProductName" class="text-[14.5px] font-extrabold text-[#17202A] leading-snug">
+            <h3 id="modalProductName" class="text-[14.5px] font-extrabold text-[#1E242B] leading-snug">
               Название товара
             </h3>
-            <p id="modalProductDesc" class="text-[11px] text-[#5F6C7B] mt-0.5 leading-snug">
+            <p id="modalProductDesc" class="text-[11px] text-slate-500 mt-0.5 leading-snug">
               Техническое описание
             </p>
             <div class="mt-1.5 flex items-baseline gap-1.5">
-              <span id="modalBasePrice" class="font-mono-art text-base font-extrabold text-[#B45309]">24 000 сум</span>
+              <span id="modalBasePrice" class="font-mono-art text-base font-extrabold text-[#0B63CE]">24 000 сум</span>
               <span id="modalUnitLabel" class="text-[11px] font-semibold text-slate-400">/ шт.</span>
             </div>
           </div>
@@ -285,10 +283,10 @@
 
         <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 px-3.5 py-2.5 rounded-2xl">
           <div class="min-w-0">
-            <div id="modalArtHelperLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#5F6C7B]">
+            <div id="modalArtHelperLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Код для набора на компьютере
             </div>
-            <div id="modalArtFullLine" class="font-mono-art text-xs font-extrabold text-[#17202A] mt-0.5">
+            <div id="modalArtFullLine" class="font-mono-art text-xs font-extrabold text-[#1E242B] mt-0.5">
               7016 • 16×1/2"
             </div>
           </div>
@@ -296,7 +294,7 @@
             type="button"
             onclick="copyCurrentModalArt()"
             id="modalCopyArtBtn"
-            class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 active:scale-95 text-[11px] font-extrabold text-[#0A58CA] border border-blue-200 transition-all flex items-center gap-1.5"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 active:scale-95 text-[11px] font-extrabold text-[#0B63CE] border border-blue-200 transition-all flex items-center gap-1.5"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -307,17 +305,17 @@
 
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label id="labelDiameter" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6C7B]">
+            <label id="labelDiameter" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
               1. Выберите диаметр / размер
             </label>
-            <span id="selectedDiameterHint" class="font-mono-art text-xs font-bold text-[#0A58CA]"></span>
+            <span id="selectedDiameterHint" class="font-mono-art text-xs font-bold text-[#0B63CE]"></span>
           </div>
           <div id="diameterOptions" class="flex flex-wrap gap-2"></div>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label id="labelThread" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6C7B]">
+            <label id="labelThread" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
               2. Тип соединения / резьбы
             </label>
           </div>
@@ -327,15 +325,15 @@
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <div id="labelQuantity" class="text-xs font-extrabold text-[#17202A]">Количество</div>
-              <div id="modalSubtotalHint" class="text-[11px] text-[#5F6C7B]">Выберите или введите вручную</div>
+              <div id="labelQuantity" class="text-xs font-extrabold text-slate-800">Количество</div>
+              <div id="modalSubtotalHint" class="text-[11px] text-slate-500">Выберите или введите вручную</div>
             </div>
 
             <div class="flex items-center gap-2">
               <button
                 type="button"
                 onclick="stepModalQty(-1)"
-                class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#17202A] font-black text-lg flex items-center justify-center active:scale-95"
+                class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 font-black text-lg flex items-center justify-center active:scale-95"
               >−</button>
               <div class="flex items-center bg-white border border-slate-200 rounded-xl px-2.5 h-9">
                 <input
@@ -344,23 +342,23 @@
                   min="1"
                   value="1"
                   oninput="onModalQtyInput(this.value)"
-                  class="w-12 bg-transparent text-center text-[#17202A] font-mono-art font-extrabold text-sm focus:outline-none"
+                  class="w-12 bg-transparent text-center text-[#1E242B] font-mono-art font-extrabold text-sm focus:outline-none"
                 />
                 <span id="modalQtyUnit" class="text-xs font-semibold text-slate-400 ml-1">шт.</span>
               </div>
               <button
                 type="button"
                 onclick="stepModalQty(1)"
-                class="w-9 h-9 rounded-xl bg-[#0A58CA] text-white font-black text-lg flex items-center justify-center active:scale-95"
+                class="w-9 h-9 rounded-xl bg-[#0B63CE] text-white font-black text-lg flex items-center justify-center active:scale-95"
               >+</button>
             </div>
           </div>
 
           <div class="flex items-center gap-2 pt-2 border-t border-slate-200/75">
             <span id="bulkHintLabel" class="text-[11px] font-semibold text-slate-400 mr-auto">Быстро добавить:</span>
-            <button type="button" onclick="addBulkQty(10)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0A58CA] hover:text-[#0A58CA] transition-colors">+10</button>
-            <button type="button" onclick="addBulkQty(50)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0A58CA] hover:text-[#0A58CA] transition-colors">+50</button>
-            <button type="button" onclick="addBulkQty(100)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0A58CA] hover:text-[#0A58CA] transition-colors">+100</button>
+            <button type="button" onclick="addBulkQty(10)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0B63CE] hover:text-[#0B63CE] transition-colors">+10</button>
+            <button type="button" onclick="addBulkQty(50)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0B63CE] hover:text-[#0B63CE] transition-colors">+50</button>
+            <button type="button" onclick="addBulkQty(100)" class="font-mono-art px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-[#0B63CE] hover:text-[#0B63CE] transition-colors">+100</button>
           </div>
         </div>
       </div>
@@ -369,7 +367,7 @@
         <button
           type="button"
           onclick="addConfiguredItemToCart()"
-          class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] active:scale-[0.99] transition-all text-white font-extrabold text-sm flex items-center justify-between shadow-float"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#0B63CE] hover:bg-[#084BA0] active:scale-[0.99] transition-all text-white font-extrabold text-sm flex items-center justify-between shadow-float"
         >
           <span id="addToCartBtnText">Добавить в корзину</span>
           <span id="modalTotalBtnPrice" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs font-extrabold">24 000 сум</span>
@@ -385,8 +383,8 @@
     <div class="relative z-10 w-full max-w-[480px] bg-white rounded-t-3xl border-t border-slate-200 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#0A58CA] flex items-center justify-center font-bold text-sm">📐</span>
-          <h3 id="calcModalTitle" class="text-[15px] font-extrabold text-[#17202A]">Калькулятор тёплого пола</h3>
+          <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#0B63CE] flex items-center justify-center font-bold text-sm">📐</span>
+          <h3 id="calcModalTitle" class="text-[15px] font-extrabold text-[#1E242B]">Калькулятор тёплого пола</h3>
         </div>
         <button type="button" onclick="closeCalculatorModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm">
           ✕
@@ -397,7 +395,7 @@
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/85">
           <div class="flex items-center justify-between mb-2">
             <label id="calcAreaLabel" class="text-xs font-bold text-slate-700">Площадь обогрева (м²)</label>
-            <span id="calcAreaDisplay" class="font-mono-art text-base font-extrabold text-[#0A58CA]">40 м²</span>
+            <span id="calcAreaDisplay" class="font-mono-art text-base font-extrabold text-[#0B63CE]">40 м²</span>
           </div>
           <input
             id="calcAreaSlider"
@@ -407,7 +405,7 @@
             step="5"
             value="40"
             oninput="recalculateWarmFloor()"
-            class="w-full accent-[#0A58CA] cursor-pointer"
+            class="w-full accent-[#0B63CE] cursor-pointer"
           />
           <div class="flex justify-between font-mono-art text-[10px] text-slate-400 font-semibold mt-1">
             <span>5 м²</span>
@@ -417,7 +415,7 @@
         </div>
 
         <div>
-          <label id="calcPitchLabel" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6C7B] block mb-2">
+          <label id="calcPitchLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 block mb-2">
             Шаг укладки трубы
           </label>
           <div class="grid grid-cols-2 gap-2.5">
@@ -425,10 +423,10 @@
               type="button"
               onclick="setCalcPitch(15)"
               id="pitchBtn15"
-              class="p-3 rounded-xl border-2 border-[#0A58CA] bg-blue-50/70 text-left transition-all"
+              class="p-3 rounded-xl border-2 border-[#0B63CE] bg-blue-50/70 text-left transition-all"
             >
-              <div class="text-xs font-extrabold text-[#17202A]">15 см (стандарт)</div>
-              <div class="text-[11px] text-[#5F6C7B] mt-0.5">~6.7 м трубы на 1 м²</div>
+              <div class="text-xs font-extrabold text-[#1E242B]">15 см (стандарт)</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">~6.7 м трубы на 1 м²</div>
             </button>
             <button
               type="button"
@@ -436,14 +434,14 @@
               id="pitchBtn20"
               class="p-3 rounded-xl border border-slate-200 bg-white text-left transition-all"
             >
-              <div class="text-xs font-extrabold text-[#17202A]">20 см (эконом)</div>
-              <div class="text-[11px] text-[#5F6C7B] mt-0.5">~5.0 м трубы на 1 м²</div>
+              <div class="text-xs font-extrabold text-[#1E242B]">20 см (эконом)</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">~5.0 м трубы на 1 м²</div>
             </button>
           </div>
         </div>
 
         <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0A58CA]" id="calcResultHeader">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0B63CE]" id="calcResultHeader">
             Рекомендуемый комплект Aquamax (артикулы)
           </div>
           <div class="flex items-center justify-between text-xs border-b border-slate-200/80 pb-2 gap-2">
@@ -451,21 +449,21 @@
               <span class="text-slate-700 font-semibold block" id="calcPipeLineLabel">Труба PEX-a 16×2.0 (+10%):</span>
               <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7052</span>
             </div>
-            <span class="font-mono-art font-extrabold text-sm text-[#17202A] shrink-0" id="calcResPipe">295 м</span>
+            <span class="font-mono-art font-extrabold text-sm text-[#1E242B] shrink-0" id="calcResPipe">295 м</span>
           </div>
           <div class="flex items-center justify-between text-xs border-b border-slate-200/80 pb-2 gap-2">
             <div class="min-w-0">
               <span class="text-slate-700 font-semibold block" id="calcLoopsLineLabel">Коллектор с расходомерами:</span>
-              <span class="font-mono-art text-[10.5px] font-bold text-[#0A58CA]" id="calcManifoldArt">Артикул: 7051</span>
+              <span class="font-mono-art text-[10.5px] font-bold text-[#0B63CE]" id="calcManifoldArt">Артикул: 7051</span>
             </div>
-            <span class="font-mono-art font-extrabold text-sm text-[#0A58CA] shrink-0" id="calcResManifold">4 выхода</span>
+            <span class="font-mono-art font-extrabold text-sm text-[#0B63CE] shrink-0" id="calcResManifold">4 выхода</span>
           </div>
           <div class="flex items-center justify-between text-xs pt-0.5 gap-2">
             <div class="min-w-0">
               <span class="text-slate-700 font-semibold block" id="calcEuroLineLabel">Евроконусы 16×3/4":</span>
               <span class="font-mono-art text-[10.5px] font-bold text-slate-500">Артикул: 7054</span>
             </div>
-            <span class="font-mono-art font-extrabold text-sm text-[#17202A] shrink-0" id="calcResCones">8 шт.</span>
+            <span class="font-mono-art font-extrabold text-sm text-[#1E242B] shrink-0" id="calcResCones">8 шт.</span>
           </div>
         </div>
       </div>
@@ -474,7 +472,7 @@
         <button
           type="button"
           onclick="addCalculatedKitToCart()"
-          class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] text-white font-extrabold text-sm flex items-center justify-between shadow-float active:scale-[0.99]"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#0B63CE] hover:bg-[#084BA0] text-white font-extrabold text-sm flex items-center justify-between shadow-float active:scale-[0.99]"
         >
           <span id="calcAddKitBtn">Добавить комплект в корзину</span>
           <span id="calcKitTotalPrice" class="font-mono-art bg-white/15 px-3 py-1 rounded-xl text-xs font-extrabold">0 сум</span>
@@ -491,14 +489,14 @@
       <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-100">
         <div class="flex items-center gap-2">
           <span class="text-base">🛒</span>
-          <h3 id="drawerTitle" class="text-[15px] font-extrabold text-[#17202A]">Корзина и оформление</h3>
+          <h3 id="drawerTitle" class="text-[15px] font-extrabold text-[#1E242B]">Корзина и оформление</h3>
         </div>
         <div class="flex items-center gap-1.5">
           <button
             type="button"
             onclick="copyAllCartArts()"
             id="copyAllArtsBtn"
-            class="font-mono-art text-[10.5px] font-bold text-[#0A58CA] bg-blue-50 hover:bg-blue-100 border border-blue-200/80 px-2.5 py-1 rounded-lg transition-colors"
+            class="font-mono-art text-[10.5px] font-bold text-[#0B63CE] bg-blue-50 hover:bg-blue-100 border border-blue-200/80 px-2.5 py-1 rounded-lg transition-colors"
           >
             Артикулы
           </button>
@@ -520,7 +518,7 @@
               type="button"
               onclick="setDeliveryMode('delivery')"
               id="modeDeliveryBtn"
-              class="py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A] shadow-2xs transition-all"
+              class="py-2 rounded-lg text-xs font-extrabold bg-white text-[#1E242B] shadow-2xs transition-all"
             >🚚 Доставка</button>
             <button
               type="button"
@@ -534,19 +532,19 @@
             id="customerNameInput"
             type="text"
             placeholder="Ваше имя (например: Азиз)"
-            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]"
+            class="w-full bg-white text-[#1E242B] placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0B63CE]"
           />
           <input
             id="customerPhoneInput"
             type="tel"
             placeholder="+998 (90) 123-45-67"
-            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]"
+            class="w-full bg-white text-[#1E242B] placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0B63CE]"
           />
           <input
             id="customerCommentInput"
             type="text"
             placeholder="Адрес доставки или комментарий к заказу..."
-            class="w-full bg-white text-[#17202A] placeholder-slate-400 text-xs rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0A58CA]"
+            class="w-full bg-white text-[#1E242B] placeholder-slate-400 text-xs rounded-xl px-3.5 py-2.5 border border-slate-200 focus:outline-none focus:border-[#0B63CE]"
           />
         </div>
 
@@ -556,7 +554,7 @@
               ✓
             </div>
             <div>
-              <h4 id="confirmTitle" class="text-sm font-extrabold text-[#17202A]">Заявка сформирована!</h4>
+              <h4 id="confirmTitle" class="text-sm font-extrabold text-[#1E242B]">Заявка сформирована!</h4>
               <p id="confirmSub" class="text-xs text-slate-600">Артикулы готовы для ввода на ПК / отправки</p>
             </div>
           </div>
@@ -565,7 +563,7 @@
             type="button"
             onclick="copyOrderSummary()"
             id="copyOrderBtn"
-            class="w-full py-2.5 rounded-xl bg-[#17202A] text-white text-xs font-bold hover:bg-slate-800 transition-colors"
+            class="w-full py-2.5 rounded-xl bg-[#1E242B] text-white text-xs font-bold hover:bg-slate-800 transition-colors"
           >
             📋 Скопировать текст заявки с артикулами
           </button>
@@ -574,14 +572,14 @@
 
       <div id="cartDrawerFooter" class="p-4 bg-white border-t border-slate-200/85 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
-          <span id="drawerTotalLabel" class="text-[#5F6C7B] font-semibold">Ориентировочная сумма:</span>
-          <span id="drawerTotalSum" class="font-mono-art text-base font-extrabold text-[#B45309]">0 сум</span>
+          <span id="drawerTotalLabel" class="text-slate-500 font-semibold">Ориентировочная сумма:</span>
+          <span id="drawerTotalSum" class="font-mono-art text-base font-extrabold text-[#1E242B]">0 сум</span>
         </div>
         <button
           type="button"
           onclick="submitOrder()"
           id="submitOrderBtn"
-          class="w-full py-3.5 px-4 rounded-2xl bg-[#0A58CA] hover:bg-[#084298] active:scale-[0.99] text-white font-extrabold text-sm shadow-float transition-all"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#0B63CE] hover:bg-[#084BA0] active:scale-[0.99] text-white font-extrabold text-sm shadow-float transition-all"
         >
           Отправить заявку менеджеру
         </button>
@@ -591,7 +589,7 @@
 
   <!-- TOAST -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
-    <div id="toastText" class="bg-[#17202A] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
+    <div id="toastText" class="bg-[#1E242B] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
   </div>
 
   <script>
@@ -893,86 +891,85 @@
 
     function renderStudioArtwork(item, sizeClass = "w-24 h-20") {
       const shape = item.shape || "elbow90";
-      const metal = shape === "sewer" ? "#94A3B8" : shape === "coil" ? "#EF4444" : "#CBD5E1";
-      const metalStroke = shape === "sewer" ? "#64748B" : "#94A3B8";
-      const accent = shape === "sewer" ? "#EA580C" : shape === "coil" ? "#0A58CA" : "#D97706";
+      const metal = shape === "sewer" ? "#9CA3AF" : shape === "coil" ? "#EF4444" : "#E5E7EB";
+      const accent = shape === "sewer" ? "#F97316" : shape === "coil" ? "#3B82F6" : "#F59E0B";
 
       let bodySvg = "";
       if (shape === "straight") {
         bodySvg = `
-          <rect x="20" y="34" width="70" height="14" rx="4" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="20" y="34" width="70" height="14" rx="4" fill="${metal}"/>
           <rect x="18" y="31" width="14" height="20" rx="2.5" fill="${accent}"/>
           <rect x="78" y="31" width="14" height="20" rx="2.5" fill="${accent}"/>
         `;
       } else if (shape === "cap") {
         bodySvg = `
-          <rect x="34" y="24" width="42" height="34" rx="6" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="34" y="24" width="42" height="34" rx="6" fill="${metal}"/>
           <rect x="30" y="52" width="50" height="10" rx="3" fill="${accent}"/>
-          <line x1="42" y1="24" x2="42" y2="52" stroke="#64748B" stroke-width="2"/>
-          <line x1="68" y1="24" x2="68" y2="52" stroke="#64748B" stroke-width="2"/>
+          <line x1="42" y1="24" x2="42" y2="52" stroke="#9CA3AF" stroke-width="2"/>
+          <line x1="68" y1="24" x2="68" y2="52" stroke="#9CA3AF" stroke-width="2"/>
         `;
       } else if (shape === "tee") {
         bodySvg = `
-          <rect x="20" y="22" width="70" height="14" rx="4" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
-          <rect x="48" y="32" width="14" height="32" rx="4" fill="${metal}" stroke="${metalStroke}" stroke-width="1.5"/>
+          <rect x="20" y="22" width="70" height="14" rx="4" fill="${metal}"/>
+          <rect x="48" y="32" width="14" height="32" rx="4" fill="${metal}"/>
           <rect x="18" y="20" width="12" height="18" rx="2" fill="${accent}"/>
           <rect x="80" y="20" width="12" height="18" rx="2" fill="${accent}"/>
           <rect x="46" y="54" width="18" height="11" rx="2" fill="${accent}"/>
         `;
       } else if (shape === "valve") {
         bodySvg = `
-          <rect x="24" y="36" width="62" height="14" rx="3" fill="#D97706" stroke="#B45309" stroke-width="1.2"/>
+          <rect x="24" y="36" width="62" height="14" rx="3" fill="#D97706"/>
           <rect x="20" y="33" width="12" height="20" rx="2" fill="#F59E0B"/>
           <rect x="78" y="33" width="12" height="20" rx="2" fill="#F59E0B"/>
           <path d="M36 22H74L68 29H42L36 22Z" fill="#DC2626"/>
         `;
       } else if (shape === "filter") {
         bodySvg = `
-          <rect x="20" y="26" width="70" height="13" rx="3" fill="#D97706" stroke="#B45309" stroke-width="1.2"/>
+          <rect x="20" y="26" width="70" height="13" rx="3" fill="#D97706"/>
           <path d="M56 39L72 62L62 67L46 44L56 39Z" fill="#F59E0B"/>
           <circle cx="67" cy="65" r="5" fill="#B45309"/>
         `;
       } else if (shape === "pipe") {
         bodySvg = `
-          <rect x="16" y="26" width="78" height="14" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
-          <rect x="16" y="45" width="78" height="14" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
-          <line x1="22" y1="33" x2="88" y2="33" stroke="#0A58CA" stroke-width="2.5"/>
+          <rect x="16" y="26" width="78" height="14" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+          <rect x="16" y="45" width="78" height="14" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="22" y1="33" x2="88" y2="33" stroke="#0B63CE" stroke-width="2.5"/>
           <line x1="22" y1="52" x2="88" y2="52" stroke="#DC2626" stroke-width="2.5"/>
         `;
       } else if (shape === "manifold") {
         bodySvg = `
-          <rect x="16" y="24" width="78" height="11" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="16" y="45" width="78" height="11" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="28" y="35" width="8" height="10" rx="1.5" fill="#0284C7"/>
-          <rect x="46" y="35" width="8" height="10" rx="1.5" fill="#0284C7"/>
-          <rect x="64" y="35" width="8" height="10" rx="1.5" fill="#0284C7"/>
-          <rect x="80" y="35" width="8" height="10" rx="1.5" fill="#D97706"/>
+          <rect x="16" y="24" width="78" height="11" rx="3" fill="#CBD5E1"/>
+          <rect x="16" y="45" width="78" height="11" rx="3" fill="#CBD5E1"/>
+          <rect x="28" y="35" width="8" height="10" rx="1.5" fill="#38BDF8"/>
+          <rect x="46" y="35" width="8" height="10" rx="1.5" fill="#38BDF8"/>
+          <rect x="64" y="35" width="8" height="10" rx="1.5" fill="#38BDF8"/>
+          <rect x="80" y="35" width="8" height="10" rx="1.5" fill="#F59E0B"/>
         `;
       } else if (shape === "coil") {
         bodySvg = `
-          <ellipse cx="55" cy="43" rx="28" ry="18" stroke="#DC2626" stroke-width="7" fill="none"/>
+          <ellipse cx="55" cy="43" rx="28" ry="18" stroke="#EF4444" stroke-width="7" fill="none"/>
           <ellipse cx="55" cy="40" rx="22" ry="13" stroke="#FCA5A5" stroke-width="3" fill="none"/>
         `;
       } else if (shape === "sewer") {
         bodySvg = `
-          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#94A3B8" stroke-width="14" stroke-linecap="round"/>
-          <rect x="23" y="52" width="18" height="12" rx="3" fill="#64748B"/>
-          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#EA580C"/>
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#9CA3AF" stroke-width="14" stroke-linecap="round"/>
+          <rect x="23" y="52" width="18" height="12" rx="3" fill="#6B7280"/>
+          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#F97316"/>
         `;
       } else {
         bodySvg = `
-          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#CBD5E1" stroke-width="13" stroke-linecap="round"/>
-          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
-          <rect x="24" y="54" width="16" height="12" rx="2.5" fill="#D97706"/>
-          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#D97706"/>
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#D1D5DB" stroke-width="13" stroke-linecap="round"/>
+          <path d="M32 62V34C32 24.059 40.059 16 50 16H72" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <rect x="24" y="54" width="16" height="12" rx="2.5" fill="#F59E0B"/>
+          <rect x="66" y="8" width="12" height="16" rx="2.5" fill="#F59E0B"/>
         `;
       }
 
       return `
-        <svg class="${sizeClass} drop-shadow-[0_6px_8px_rgba(15,23,42,0.18)]" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="55" cy="76" rx="32" ry="4.5" fill="rgba(15,23,42,0.14)"/>
+        <svg class="${sizeClass} drop-shadow-[0_8px_10px_rgba(0,0,0,0.55)]" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="55" cy="76" rx="34" ry="5" fill="rgba(0,0,0,0.38)"/>
           ${bodySvg}
-          <rect x="37" y="33" width="36" height="15" rx="6" fill="#0A58CA" stroke="#FFFFFF" stroke-width="1.4"/>
+          <rect x="37" y="33" width="36" height="15" rx="6" fill="#0B63CE" stroke="#FFFFFF" stroke-width="1.2"/>
           <text x="55" y="44" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800">${item.sku}</text>
         </svg>
       `;
@@ -1003,7 +1000,7 @@
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const isActive = btn.id === `lang-${lang}`;
         btn.className = isActive
-          ? "lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold bg-white text-[#0A58CA] shadow-2xs transition-all"
+          ? "lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold bg-white text-[#0B63CE] shadow-2xs transition-all"
           : "lang-btn px-2 py-1 rounded-[10px] text-[10.5px] font-extrabold text-slate-500 hover:text-slate-800 transition-all";
       });
       applyTranslations();
@@ -1038,8 +1035,8 @@
       bar.innerHTML = QUICK_FILTERS.map(f => {
         const active = state.quick === f.id;
         const cls = active
-          ? "bg-[#17202A] text-white border-[#17202A]"
-          : "bg-white text-[#5F6C7B] border-slate-200/90 hover:border-slate-300";
+          ? "bg-[#1E242B] text-white border-[#1E242B]"
+          : "bg-white text-slate-600 border-slate-200/90 hover:border-slate-300";
         return `<button type="button" onclick="setQuickFilter('${f.id}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border transition-all ${cls}">${f[state.lang]}</button>`;
       }).join("");
     }
@@ -1058,8 +1055,8 @@
           : PRODUCTS.filter(p => p.cat === c.id).length;
         const active = state.cat === c.id && !state.favOnly;
         const cls = active
-          ? "bg-[#0A58CA] text-white border-[#0A58CA] shadow-2xs"
-          : "bg-white text-[#17202A] border-slate-200/90 hover:border-blue-300";
+          ? "bg-[#0B63CE] text-white border-[#0B63CE] shadow-xs"
+          : "bg-white text-slate-700 border-slate-200/90 hover:border-blue-300";
         return `
           <button type="button" onclick="setCategory('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11.5px] font-bold border flex items-center gap-1.5 transition-all ${cls}">
             <span>${c[state.lang]}</span>
@@ -1095,7 +1092,7 @@
         btn.className = "w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 transition-colors relative";
         icon.setAttribute("fill", "currentColor");
       } else {
-        btn.className = "w-8 h-8 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 transition-colors relative";
+        btn.className = "w-8 h-8 rounded-xl bg-slate-100 border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-rose-600 transition-colors relative";
         icon.setAttribute("fill", "none");
       }
     }
@@ -1167,14 +1164,14 @@
         const isFav = state.favorites.includes(item.sku);
         const title = getProductTitle(item);
         return `
-          <article class="bg-white rounded-2xl p-2.5 border border-slate-200/85 shadow-card flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+          <article class="bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-card flex flex-col justify-between">
             <div>
               <div onclick="openProductModal('${item.sku}')" class="relative h-28 rounded-xl hardware-studio-box flex items-center justify-center cursor-pointer overflow-hidden">
                 ${renderStudioArtwork(item, "w-24 h-20")}
                 <button
                   type="button"
                   onclick="toggleFavoriteItem('${item.sku}', event)"
-                  class="absolute top-2 right-2 w-7 h-7 rounded-full ${isFav ? "bg-rose-600 text-white shadow-xs" : "bg-white/90 text-slate-400 hover:text-rose-600 border border-slate-200/80"} flex items-center justify-center text-xs transition-colors"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full ${isFav ? "bg-rose-600 text-white" : "bg-black/35 text-white/80 hover:text-white"} flex items-center justify-center text-xs transition-colors"
                   aria-label="Favorite"
                 >♥</button>
               </div>
@@ -1183,12 +1180,12 @@
                 <button
                   type="button"
                   onclick="copyTextSafe('${item.sku}', '${t.copiedToast}: ${item.sku}'); event.stopPropagation();"
-                  class="font-mono-art text-[11px] font-extrabold text-[#0A58CA] bg-blue-50/90 hover:bg-blue-100 border border-blue-200/80 px-2 py-0.5 rounded-md transition-colors"
-                >Арт. ${item.sku}</button>
-                <span class="font-mono-art text-[11px] font-extrabold text-[#B45309]">${item.price.toLocaleString("ru-RU")}</span>
+                  class="font-mono-art text-[11px] font-extrabold text-[#0B63CE] bg-blue-50 hover:bg-blue-100 border border-blue-200/70 px-2 py-0.5 rounded-md transition-colors"
+                >№ ${item.sku}</button>
+                <span class="font-mono-art text-[10.5px] font-bold text-slate-700">${item.price.toLocaleString("ru-RU")}</span>
               </div>
 
-              <h3 onclick="openProductModal('${item.sku}')" class="mt-1.5 text-[12.5px] font-extrabold text-[#17202A] leading-snug line-clamp-2 cursor-pointer">
+              <h3 onclick="openProductModal('${item.sku}')" class="mt-1.5 text-[12.5px] font-extrabold text-[#1E242B] leading-snug line-clamp-2 cursor-pointer">
                 ${title}
               </h3>
               <p class="text-[10px] font-mono-art text-slate-400 truncate mt-0.5">${item.diams.slice(0, 3).join(" · ")}</p>
@@ -1197,7 +1194,7 @@
             <button
               type="button"
               onclick="openProductModal('${item.sku}')"
-              class="mt-2.5 w-full py-2 rounded-xl bg-[#17202A] hover:bg-[#0A58CA] text-white text-[11.5px] font-bold transition-colors"
+              class="mt-2.5 w-full py-2 rounded-xl bg-slate-900 hover:bg-[#0B63CE] text-white text-[11.5px] font-bold transition-colors"
             >${t.pickBtn}</button>
           </article>
         `;
@@ -1253,7 +1250,7 @@
       document.getElementById("diameterOptions").innerHTML = item.diams.map(d => {
         const active = d === state.modalDiam;
         const cls = active
-          ? "bg-[#0A58CA] text-white border-[#0A58CA] shadow-2xs"
+          ? "bg-[#0B63CE] text-white border-[#0B63CE] shadow-xs"
           : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300";
         return `<button type="button" onclick="selectModalDiam('${d.replace(/'/g, "\\'")}')" class="font-mono-art px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${cls}">${d}</button>`;
       }).join("");
@@ -1261,7 +1258,7 @@
       document.getElementById("threadOptions").innerHTML = item.threads.map(th => {
         const active = th === state.modalThread;
         const cls = active
-          ? "bg-[#0A58CA] text-white border-[#0A58CA] shadow-2xs"
+          ? "bg-[#0B63CE] text-white border-[#0B63CE] shadow-xs"
           : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300";
         return `<button type="button" onclick="selectModalThread('${th.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${cls}">${th}</button>`;
       }).join("");
@@ -1318,7 +1315,7 @@
       });
       closeProductModal();
       renderCartBar();
-      showToast(`${I18N[state.lang].addedToast}: Арт. ${item.sku} (${state.modalQty} ${item.unit})`);
+      showToast(`${I18N[state.lang].addedToast}: № ${item.sku} (${state.modalQty} ${item.unit})`);
     }
 
     function openCalculatorModal() {
@@ -1337,10 +1334,10 @@
       const b15 = document.getElementById("pitchBtn15");
       const b20 = document.getElementById("pitchBtn20");
       if (pitch === 15) {
-        b15.className = "p-3 rounded-xl border-2 border-[#0A58CA] bg-blue-50/70 text-left transition-all";
+        b15.className = "p-3 rounded-xl border-2 border-[#0B63CE] bg-blue-50/70 text-left transition-all";
         b20.className = "p-3 rounded-xl border border-slate-200 bg-white text-left transition-all";
       } else {
-        b20.className = "p-3 rounded-xl border-2 border-[#0A58CA] bg-blue-50/70 text-left transition-all";
+        b20.className = "p-3 rounded-xl border-2 border-[#0B63CE] bg-blue-50/70 text-left transition-all";
         b15.className = "p-3 rounded-xl border border-slate-200 bg-white text-left transition-all";
       }
       recalculateWarmFloor();
@@ -1425,10 +1422,10 @@
         <div class="bg-slate-50 border border-slate-200/85 rounded-2xl p-3 flex items-center justify-between gap-2">
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
-              <span class="font-mono-art text-[11px] font-extrabold text-[#0A58CA] bg-blue-50 border border-blue-200/70 px-1.5 py-0.5 rounded-md">Арт. ${it.sku}</span>
-              <span class="text-xs font-extrabold text-[#17202A] truncate">${it.title}</span>
+              <span class="font-mono-art text-[11px] font-extrabold text-[#0B63CE] bg-blue-50 border border-blue-200/70 px-1.5 py-0.5 rounded-md">№ ${it.sku}</span>
+              <span class="text-xs font-extrabold text-[#1E242B] truncate">${it.title}</span>
             </div>
-            <div class="text-[11px] text-[#5F6C7B] mt-1">${it.variant}</div>
+            <div class="text-[11px] text-slate-500 mt-1">${it.variant}</div>
             <div class="font-mono-art text-xs font-bold text-slate-800 mt-1">
               ${it.qty} ${it.unit} × ${it.price.toLocaleString("ru-RU")} = ${(it.qty * it.price).toLocaleString("ru-RU")} сум
             </div>
@@ -1461,10 +1458,10 @@
       const dBtn = document.getElementById("modeDeliveryBtn");
       const pBtn = document.getElementById("modePickupBtn");
       if (mode === "delivery") {
-        dBtn.className = "py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A] shadow-2xs transition-all";
+        dBtn.className = "py-2 rounded-lg text-xs font-extrabold bg-white text-[#1E242B] shadow-2xs transition-all";
         pBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-600 transition-all";
       } else {
-        pBtn.className = "py-2 rounded-lg text-xs font-extrabold bg-white text-[#17202A] shadow-2xs transition-all";
+        pBtn.className = "py-2 rounded-lg text-xs font-extrabold bg-white text-[#1E242B] shadow-2xs transition-all";
         dBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-600 transition-all";
       }
     }
